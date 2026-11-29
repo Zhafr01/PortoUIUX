@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KopiLoka | Website Proyek 01 (Kelompok 6 UI/UX)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0b0e;
+      color: #f4f4f6;
+      line-height: 1.5;
+      padding: 28px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 18px; border-bottom: 2px solid #23232d; margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; }
+    .dot { width: 14px; height: 14px; border-radius: 3px; background: #FF5A2C; display: inline-block; }
+    .cart-pill {
+      background: #FF5A2C; color: #070709; font-weight: 800; font-size: 13px;
+      padding: 8px 16px; border-radius: 999px; border: none; cursor: pointer;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px;
+      background: #14141b; border: 1px solid #262634; border-radius: 14px;
+      padding: 28px; margin-bottom: 24px;
+    }
+    .kicker { font-size: 11px; letter-spacing: 0.14em; color: #FFC83D; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: clamp(24px, 4vw, 38px); line-height: 1.15; margin-bottom: 12px; }
+    p { color: #a1a1b2; font-size: 14px; }
+    .hero-card {
+      background: #0b0b0e; border: 2px solid #FF5A2C; border-radius: 12px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .fbtn {
+      background: #14141b; color: #f4f4f6; border: 1px solid #2a2a38;
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .fbtn.active { background: #FF5A2C; color: #070709; border-color: #FF5A2C; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: #14141b; border: 1px solid #262634; border-radius: 12px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .swatch { height: 84px; border-radius: 8px; display: flex; align-items: flex-end; padding: 10px; font-weight: 800; font-size: 12px; color: #070709; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; }
+    .add-btn {
+      background: #f4f4f6; color: #070709; border: none; border-radius: 7px;
+      padding: 6px 12px; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .add-btn:hover { background: #FF5A2C; }
+    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> KOPILOKA STUDIO</div>
+      <button class="cart-pill" id="cartBtn">Keranjang (<span id="cartCount">0</span>)</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">Prototype Website 01 · Kelompok 6 UI/UX</div>
+        <h1>Pesan Kopi Spesialti dalam Tiga Ketukan.</h1>
+        <p>Dirancang dengan prinsip progressive disclosure, kontras solid tanpa gradien, dan ringkasan kustomisasi cepat untuk mengurangi waktu antre di kedai.</p>
+      </div>
+      <div class="hero-card">
+        <div class="kicker" style="color:#2EDBA8;">EXPRESS PICKUP</div>
+        <div>
+          <strong style="font-size:20px;display:block;margin-bottom:4px;">Estimasi Seduh: 4 Menit</strong>
+          <p>Pilih biji, suhu, dan tingkat gula langsung dari kartu menu.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="filters" id="filters">
+      <button class="fbtn active" data-cat="all">Semua Menu</button>
+      <button class="fbtn" data-cat="espresso">Espresso</button>
+      <button class="fbtn" data-cat="manual">Manual Brew</button>
+      <button class="fbtn" data-cat="signature">Signature</button>
+    </div>
+
+    <div class="grid" id="menuGrid"></div>
+  </div>
+  <script>
+    const ITEMS = [
+      { name: 'Kopi Susu Gula Aren', cat: 'signature', price: 'Rp 24.000', color: '#FF5A2C', tag: 'BESTSELLER' },
+      { name: 'V60 Gayo Natural', cat: 'manual', price: 'Rp 32.000', color: '#FFC83D', tag: 'SINGLE ORIGIN' },
+      { name: 'Double Ristretto', cat: 'espresso', price: 'Rp 22.000', color: '#2EDBA8', tag: 'STRONG' },
+      { name: 'Cold Brew Citrus', cat: 'signature', price: 'Rp 28.000', color: '#2F6BEB', tag: 'REFRESHING' }
+    ];
+    let count = 0;
+    const grid = document.getElementById('menuGrid');
+    const cartCount = document.getElementById('cartCount');
+    function render(cat) {
+      const list = cat === 'all' ? ITEMS : ITEMS.filter(x => x.cat === cat);
+      grid.innerHTML = list.map(item => `
+        <article class="card">
+          <div class="swatch" style="background:${item.color};">${item.tag}</div>
+          <strong>${item.name}</strong>
+          <p>Kustomisasi: Normal Ice · Less Sugar</p>
+          <div class="price-row">
+            <span style="font-weight:800;">${item.price}</span>
+            <button class="add-btn" type="button">+ Pesan</button>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', () => { count++; cartCount.textContent = count; });
+      });
+    }
+    document.getElementById('filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.cat);
+    });
+    render('all');
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "motion-prompt": {
+      "source": "showheyohtaki/motion-prompt",
+      "sourceType": "github",
+      "skillPath": "skills/motion-prompt/SKILL.md",
+      "computedHash": "7096771aa11eb66e6bd25b4a04c563d0b671316fb1123a5a9778fc02643b7f1a"
+    }
+  }
+}
