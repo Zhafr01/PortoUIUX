@@ -72,8 +72,13 @@ export function WebsiteAndProposalSection({
   return (
     <section className="works-page">
       <div className="container container-wide">
-        {/* Compact Page Header */}
-        <div className="works-top-header">
+        {/* Compact Page Header - slides down from top */}
+        <motion.div
+          className="works-top-header"
+          initial={{ opacity: 0, y: -32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div>
             <h1 className="section-title" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)' }}>
               2 UI Website &amp; 2 Proposal
@@ -109,14 +114,17 @@ export function WebsiteAndProposalSection({
               4 Orang Tim →
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Clean 2-Pair Selector Strip (#155 Image swap on hover + #154 Spotlight hover) */}
-        <div
+        <motion.div
           ref={cardsWrapRef}
           className="pair-switcher-grid"
           onPointerMove={handleCardsPointerMove}
           onPointerLeave={handleCardsPointerLeave}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         >
           {websites.map((site, idx) => {
             const doc = documents[idx];
@@ -182,10 +190,15 @@ export function WebsiteAndProposalSection({
               </div>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Side-by-Side or Focused Full-Width Workspace */}
-        <div className={`side-by-side-grid mode-${layoutMode}`}>
+        <motion.div
+          className={`side-by-side-grid mode-${layoutMode}`}
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.22 }}
+        >
           {/* LEFT: UI WEBSITE PREVIEW */}
           {layoutMode !== 'doc' && (
             <div className="side-panel-box">
@@ -312,7 +325,7 @@ export function WebsiteAndProposalSection({
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
 
       {/* Fullscreen 1:1 Desktop Website Modal */}

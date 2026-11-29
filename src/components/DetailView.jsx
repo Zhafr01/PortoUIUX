@@ -3,6 +3,34 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react';
 import { ScaledPreviewFrame } from './ScaledPreviewFrame';
 
+// Stagger cascade
+const CASCADE = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+// Clip-path scan: sweeps left-to-right like a scanner
+const SCAN_IN = {
+  hidden: { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+  show: {
+    opacity: 1,
+    clipPath: 'inset(0 0% 0 0)',
+    transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+// Slide up: individual blocks
+const SLIDE_UP = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] } },
+};
+
+// Scale in: metric cards
+const SCALE_IN = {
+  hidden: { opacity: 0, scale: 0.88, y: 16 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } },
+};
+
 // Opened via #092 Page Transition left-to-right wipe
 export function DetailView({ site, onBack }) {
   const [vp, setVp] = useState('desktop');
@@ -12,11 +40,16 @@ export function DetailView({ site, onBack }) {
   return (
     <main className="detail-main">
       <div className="container container-wide">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
+        {/* Top nav: slides down */}
+        <motion.div
+          initial={{ opacity: 0, y: -24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}
+        >
           <button type="button" className="btn btn-outline" onClick={onBack}>
-            <ArrowLeft size={16} /> Kembali ke Karya & Proposal
+            <ArrowLeft size={16} /> Kembali ke Karya &amp; Proposal
           </button>
-
           <a
             className="btn btn-primary"
             style={{ backgroundColor: site.accent }}
@@ -26,37 +59,43 @@ export function DetailView({ site, onBack }) {
           >
             <ExternalLink size={15} /> Kunjungi Website Langsung
           </a>
-        </div>
+        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-        >
-          <span className="section-kicker" style={{ color: site.accent }}>
-            STUDI KASUS WEB {site.index} · {site.category}
-          </span>
-          <h1 className="hero-title" style={{ marginBottom: 12 }}>
-            {site.title}
-          </h1>
-          <p className="hero-desc" style={{ marginBottom: 24 }}>
-            {site.summary}
-          </p>
+        {/* Stagger body */}
+        <motion.div variants={CASCADE} initial="hidden" animate="show">
 
-          <div className="metrics-grid">
+          {/* Title block: clip scan from left */}
+          <motion.div variants={SCAN_IN} style={{ marginBottom: 24 }}>
+            <span className="section-kicker" style={{ color: site.accent }}>
+              STUDI KASUS WEB {site.index} · {site.category}
+            </span>
+            <h1 className="hero-title" style={{ marginBottom: 10 }}>
+              {site.title}
+            </h1>
+            <p className="hero-desc">{site.summary}</p>
+          </motion.div>
+
+          {/* Metrics: each card scales in */}
+          <motion.div className="metrics-grid" variants={CASCADE} style={{ marginBottom: 28 }}>
             {site.metrics.map((m) => (
-              <div className="spotlight-card" key={m.label} style={{ minHeight: 110 }}>
+              <motion.div
+                className="spotlight-card"
+                key={m.label}
+                style={{ minHeight: 110 }}
+                variants={SCALE_IN}
+              >
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>
                   {m.label}
                 </span>
                 <strong style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: site.accent, display: 'block', marginTop: 8 }}>
                   {m.value}
                 </strong>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="detail-highlights-card">
+          {/* Highlights card: slides up */}
+          <motion.div className="detail-highlights-card" variants={SLIDE_UP}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 12 }}>
               Poin Utama Perancangan UI/UX
             </h2>
@@ -65,9 +104,10 @@ export function DetailView({ site, onBack }) {
                 <li key={h}>{h}</li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div className="live-preview-shell">
+          {/* Live preview: fades up last */}
+          <motion.div className="live-preview-shell" variants={SLIDE_UP}>
             <div className="preview-toolbar">
               <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
                 LIVE PREVIEW · {site.url}
@@ -92,7 +132,8 @@ export function DetailView({ site, onBack }) {
                 height={580}
               />
             </div>
-          </div>
+          </motion.div>
+
         </motion.div>
       </div>
     </main>

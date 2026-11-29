@@ -211,7 +211,7 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
           className="brand-mark"
           onClick={() => handleNav('home')}
         >
-          <span className="brand-cube">T 6th</span>
+          <span className="brand-cube">The Sixth</span>
           <span className="brand-subtitle">KELOMPOK 6 · UI/UX</span>
         </button>
 
@@ -325,7 +325,7 @@ export function PageTransitionWipe({ phase }) {
           exit={{ x: '100%' }}
         >
           <div className="page-wipe-brand">
-            <span className="page-wipe-tag">T 6th</span>
+            <span className="page-wipe-tag">The Sixth</span>
             <span>KELOMPOK 6</span>
           </div>
         </motion.div>

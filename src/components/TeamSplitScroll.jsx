@@ -174,8 +174,13 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
       aria-label="Anggota Tim Kelompok 6"
     >
       <div className="team-split-sticky">
-        {/* Top bar inside sticky viewport (padded cleanly below fixed navbar) */}
-        <div className="team-sticky-topbar">
+        {/* Top bar: stamps down from above */}
+        <motion.div
+          className="team-sticky-topbar"
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div>
             <span className="section-kicker" style={{ marginBottom: 2 }}>
               KELOMPOK 6 · #244 STICKY SPLIT-SCROLL
@@ -218,10 +223,15 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
               <span className="btn-label-text">Next</span> <ArrowDown size={13} />
             </button>
           </div>
-        </div>
+        </motion.div>
 
-        {/* 2-Column Opposite-Direction Split Viewport */}
-        <div className="team-split-viewport">
+        {/* 2-Column Opposite-Direction Split Viewport - expands from center */}
+        <motion.div
+          className="team-split-viewport"
+          initial={{ opacity: 0, scaleX: 0.88, scaleY: 0.94 }}
+          animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+        >
           {/* Left Column: Foto (slides UP) */}
           <div className="team-split-col team-split-col-left">
             {members.map((member, i) => (
@@ -262,7 +272,7 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
               <span className="ms-arrow-pill">{dir > 0 ? '↓' : '↑'}</span>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

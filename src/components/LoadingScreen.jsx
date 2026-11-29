@@ -305,7 +305,7 @@ export function LoadingScreen({ onDone }) {
                 borderRadius: 10,
               }}
             >
-              T 6th
+              The Sixth
             </div>
             <span
               style={{
