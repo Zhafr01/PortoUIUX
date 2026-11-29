@@ -46,7 +46,7 @@ export function HeroSection({ portfolio, onNavigate }) {
             </div>
           </div>
 
-          <TextScramble words={['KELOMPOK 06', 'THE SIXTH TEAM', 'PORTOFOLIO']} />
+          <TextScramble words={['KELOMPOK 06', 'SIXTH SENSES', 'PORTOFOLIO']} />
 
           {/* Interactive big display headline with per-word & per-letter hover spring */}
           <h1 className="hero-title hero-title-display" aria-label="Ruang Karya & Riset Antarmuka.">

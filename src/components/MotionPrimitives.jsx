@@ -66,7 +66,7 @@ function hash01(n) {
   return (x >>> 0) / 4294967296;
 }
 
-export function TextScramble({ words = ['KELOMPOK 06', 'THE SIXTH TEAM'] }) {
+export function TextScramble({ words = ['KELOMPOK 06', 'SIXTH SENSES'] }) {
   const [wordIndex, setWordIndex] = useState(0);
   const [tick, setTick] = useState(0);
   const startRef = useRef(performance.now());

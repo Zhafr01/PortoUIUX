@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { MotionConfig, motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { loadPortfolioData } from './data/portfolioData';
 import { HideOnScrollHeader, PageTransitionWipe } from './components/MotionPrimitives';
 import { HeroSection } from './components/HeroSection';
@@ -7,12 +7,14 @@ import { WebsiteAndProposalSection } from './components/WebsiteAndProposalSectio
 import { TeamSplitScroll } from './components/TeamSplitScroll';
 import { DetailView } from './components/DetailView';
 import { ConfigModal } from './components/ConfigModal';
+import { LoadingScreen } from './components/LoadingScreen';
 
 export default function App() {
   const [portfolio, setPortfolio] = useState(() => loadPortfolioData());
   const [view, setView] = useState('home'); // 'home' | 'works' | 'team' | 'web-01' | 'web-02'
   const [wipePhase, setWipePhase] = useState('idle'); // 'idle' | 'covering' | 'uncovering'
   const [configOpen, setConfigOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
   const wipeLockRef = useRef(false);
 
   const { scrollYProgress } = useScroll();
@@ -52,6 +54,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {loading && <LoadingScreen key="loader" onDone={() => setLoading(false)} />}
+      </AnimatePresence>
+
+      {!loading && <>
       {view !== 'home' && <motion.div className="scroll-progress-bar" style={{ scaleX }} />}
       <PageTransitionWipe phase={wipePhase} />
 
@@ -121,6 +128,7 @@ export default function App() {
         onClose={() => setConfigOpen(false)}
         onSave={() => setPortfolio(loadPortfolioData())}
       />
+      </>}
     </MotionConfig>
   );
 }

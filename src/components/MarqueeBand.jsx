@@ -33,7 +33,7 @@ export function MarqueeBand() {
       {/* Centered solid 3D gate ("KELOMPOK 6") occluding the ribbon cleanly */}
       <div className="portal-pillar-front" aria-hidden="true">
         <span className="portal-code">KELOMPOK 6</span>
-        <span className="portal-sub">THE SIXTH TEAM</span>
+        <span className="portal-sub">SIXTH SENSES</span>
       </div>
     </div>
   );
