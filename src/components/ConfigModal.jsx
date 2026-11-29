@@ -172,7 +172,7 @@ export function ConfigModal({ open, portfolio, onClose, onSave }) {
                       gap: 8
                     }}
                   >
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <div className="member-edit-row">
                       <div className="field-group">
                         <label>Nama Anggota 0{i + 1}</label>
                         <input

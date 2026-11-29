@@ -185,8 +185,20 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
             </h1>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)', marginRight: 6 }}>
+          <div className="team-topbar-controls">
+            <div className="team-mobile-dots" aria-label="Pilih Anggota">
+              {members.map((member, i) => (
+                <button
+                  key={`top-dot-${member.code}`}
+                  type="button"
+                  className={`ms-dot ${activeIndex === i ? 'is-active' : ''}`}
+                  onClick={() => scrollToMember(i)}
+                  title={`${member.name} (${member.nim})`}
+                />
+              ))}
+            </div>
+
+            <span className="team-counter-label">
               ANGGOTA {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
             <button
@@ -195,7 +207,7 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
               onClick={() => scrollToMember(activeIndex - 1)}
               disabled={activeIndex === 0}
             >
-              <ArrowUp size={13} /> Prev
+              <ArrowUp size={13} /> <span className="btn-label-text">Prev</span>
             </button>
             <button
               type="button"
@@ -203,7 +215,7 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
               onClick={() => scrollToMember(activeIndex + 1)}
               disabled={activeIndex === count - 1}
             >
-              Next <ArrowDown size={13} />
+              <span className="btn-label-text">Next</span> <ArrowDown size={13} />
             </button>
           </div>
         </div>

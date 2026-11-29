@@ -153,6 +153,45 @@ button {
   gap: 10px;
 }
 
+.header-actions .btn.mobile-menu-btn {
+  display: none;
+  padding: 7px 10px;
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-black);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 14px 0 18px;
+  z-index: 58;
+}
+
+.mobile-nav-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-1);
+  border: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.mobile-nav-item.is-active {
+  border-color: var(--acc-coral);
+  color: var(--acc-coral);
+}
+
 /* #156 Text roll on hover (0.36s cubic ease-in-out, 0.035s per-char stagger) */
 .text-roll {
   display: inline-flex;
@@ -284,8 +323,7 @@ button {
    ========================================================= */
 .hero-page {
   position: relative;
-  height: 100vh;
-  min-height: 640px;
+  min-height: 100dvh;
   padding-top: 64px;
   background-color: var(--bg-black);
   display: flex;
@@ -783,6 +821,10 @@ button {
 
 .tab-pill {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   padding: 6px 11px;
   border-radius: 6px;
   font-family: var(--font-mono);
@@ -964,7 +1006,7 @@ button {
 .team-split-sticky {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -982,9 +1024,31 @@ button {
   z-index: 8;
 }
 
+.team-topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.team-counter-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.team-mobile-dots {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-right: 4px;
+}
+
 .team-split-viewport {
   position: relative;
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
@@ -1035,6 +1099,7 @@ button {
 
 .photo-box {
   flex: 1;
+  min-height: 0;
   background-color: var(--bg-black);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1145,12 +1210,31 @@ button {
   place-items: center;
 }
 
-/* DETAIL VIEW METRICS */
+/* DETAIL VIEW */
+.detail-main {
+  padding-top: 96px;
+  padding-bottom: 64px;
+}
+
+.detail-highlights-card {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 28px;
+}
+
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 28px;
+}
+
+.member-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 /* MODAL / DRAWER */
@@ -1180,8 +1264,8 @@ button {
 
 .modal-panel.modal-panel-fullscreen {
   width: calc(100vw - 32px);
-  height: calc(100vh - 32px);
-  max-height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
@@ -1256,22 +1340,18 @@ button {
   }
 
   .side-iframe-tall {
-    height: 480px;
+    height: 500px;
   }
 }
 
 @media (max-width: 840px) {
-  .header-nav {
-    gap: 12px;
-  }
-
-  .text-roll {
-    font-size: 11px;
-    letter-spacing: 0.04em;
-  }
-
-  .brand-mark span:last-child {
+  .header-nav,
+  .header-config-btn {
     display: none;
+  }
+
+  .header-actions .btn.mobile-menu-btn {
+    display: inline-flex;
   }
 
   .spotlight-content.pair-card-inner {
@@ -1287,27 +1367,184 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .team-split-viewport {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+  .team-sticky-topbar {
+    padding: 72px 16px 10px;
   }
 
-  .ms-divider {
+  .team-mobile-dots {
+    display: inline-flex;
+  }
+
+  .team-split-viewport {
+    grid-template-columns: 1fr;
+    grid-template-rows: 0.92fr 1.08fr;
+  }
+
+  .ms-divider,
+  .ms-arrows {
     display: none;
   }
 
   .split-panel {
-    padding: 16px;
+    padding: 12px 16px;
   }
 
   .photo-frame {
     height: 100%;
-    max-height: 290px;
+    max-height: 295px;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .member-avatar-placeholder {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .member-avatar-placeholder > svg {
+    width: 104px;
+    height: 112px;
+  }
+
+  .avatar-hint svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
   .member-info-card {
     min-height: 0;
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .member-name-display {
+    font-size: clamp(22px, 5vw, 30px);
+  }
+}
+
+@media (max-width: 640px) {
+  .container,
+  .container-wide {
+    width: calc(100% - 24px);
+  }
+
+  .works-page {
+    padding: 76px 0 32px;
+  }
+
+  .detail-main {
+    padding-top: 82px;
+    padding-bottom: 40px;
+  }
+
+  .detail-highlights-card {
+    padding: 16px;
+  }
+
+  .brand-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .layout-mode-group {
+    width: 100%;
+    gap: 4px;
+    justify-content: space-between;
+  }
+
+  .layout-mode-group .tab-pill {
+    flex: 1;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 10.5px;
+  }
+
+  .scramble-box {
+    padding: 10px 12px;
+  }
+
+  .scramble-row {
+    gap: 4px;
+  }
+
+  .scramble-slot {
+    min-width: 15px;
+    gap: 4px;
+  }
+
+  .scramble-char {
+    font-size: clamp(16px, 4.6vw, 24px);
+  }
+
+  .hero-title-display {
+    font-size: clamp(28px, 8vw, 42px);
+  }
+
+  .hero-page-actions {
+    width: 100%;
+  }
+
+  .hero-page-actions .btn {
+    flex: 1 1 180px;
+  }
+
+  .portal-pillar-front {
+    width: 140px;
+    height: 76px;
+  }
+
+  .portal-code {
+    font-size: 16px;
+  }
+
+  .marquee-item {
+    font-size: 16px;
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .member-edit-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding: 8px;
+  }
+
+  .modal-panel {
+    padding: 16px;
+  }
+
+  .modal-panel.modal-panel-fullscreen {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 12px;
+  }
+
+  .photo-frame {
+    max-height: 230px;
+    padding: 10px;
+  }
+
+  .member-avatar-placeholder > svg {
+    width: 88px;
+    height: 94px;
+  }
+
+  .team-sticky-topbar h1 {
+    font-size: 17px !important;
+  }
+
+  .btn-label-text,
+  .avatar-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 355px) {
+  .brand-subtitle {
+    display: none;
   }
 }
 

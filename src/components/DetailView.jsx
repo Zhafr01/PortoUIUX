@@ -10,8 +10,8 @@ export function DetailView({ site, onBack }) {
   if (!site) return null;
 
   return (
-    <main style={{ paddingTop: 108, paddingBottom: 72 }}>
-      <div className="container">
+    <main className="detail-main">
+      <div className="container container-wide">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
           <button type="button" className="btn btn-outline" onClick={onBack}>
             <ArrowLeft size={16} /> Kembali ke Karya & Proposal
@@ -56,7 +56,7 @@ export function DetailView({ site, onBack }) {
             ))}
           </div>
 
-          <div style={{ backgroundColor: 'var(--surface-1)', border: '1px solid var(--border-strong)', borderRadius: 14, padding: 22, marginBottom: 28 }}>
+          <div className="detail-highlights-card">
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 12 }}>
               Poin Utama Perancangan UI/UX
             </h2>

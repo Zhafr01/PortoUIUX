@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, FileText, Globe, Maximize2, Monitor, RefreshCw, Smartphone, Tablet, X } from 'lucide-react';
 import { parseDriveUrl } from '../data/portfolioData';
@@ -32,8 +32,18 @@ export function WebsiteAndProposalSection({
   const [reloadNonce, setReloadNonce] = useState(0);
   const [fullscreenDoc, setFullscreenDoc] = useState(false);
   const [fullscreenWeb, setFullscreenWeb] = useState(false);
+  const [isMobileScreen, setIsMobileScreen] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 640
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobileScreen(window.innerWidth < 640);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const cardsWrapRef = useRef(null);
+  const panelIframeHeight = isMobileScreen ? 420 : layoutMode === 'split' ? 580 : 640;
 
   const activeSite = websites[activeIndex] || websites[0];
   const activeDoc = documents[activeIndex] || documents[0];
@@ -243,7 +253,7 @@ export function WebsiteAndProposalSection({
                       src={activeSite?.url}
                       title={`Live preview ${activeSite?.title}`}
                       viewport={viewport}
-                      height={layoutMode === 'web' ? 640 : 580}
+                      height={panelIframeHeight}
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -294,7 +304,7 @@ export function WebsiteAndProposalSection({
                       title={`Viewer ${activeDoc?.title}`}
                       src={resolvedDrive.embedUrl}
                       className="side-iframe-tall"
-                      style={layoutMode === 'doc' ? { height: 640 } : undefined}
+                      style={{ height: `${panelIframeHeight}px` }}
                       allow="autoplay"
                     />
                   </motion.div>

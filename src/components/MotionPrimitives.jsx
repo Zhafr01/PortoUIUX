@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
 // Motion Prompt #156 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#156
 export function TextRollLink({ label, href, onClick, isActive = false, className = '', asSpan = false }) {
@@ -168,6 +169,7 @@ export function TextScramble({ words = ['KELOMPOK 06', 'THE SIXTH TEAM'] }) {
 export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastYRef = useRef(0);
 
   useEffect(() => {
@@ -175,6 +177,11 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
     function onScroll() {
       const y = window.scrollY;
       setScrolled(y > 6);
+      if (mobileMenuOpen) {
+        setHidden(false);
+        lastYRef.current = y;
+        return;
+      }
       if (y < 34) {
         setHidden(false);
       } else if (y > lastYRef.current + 2) {
@@ -187,9 +194,14 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [mobileMenuOpen]);
 
   const isWorksActive = activeView === 'works' || activeView === 'web-01' || activeView === 'web-02';
+
+  function handleNav(target) {
+    setMobileMenuOpen(false);
+    onNavigate(target);
+  }
 
   return (
     <header className={`site-header ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
@@ -197,36 +209,101 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
         <button
           type="button"
           className="brand-mark"
-          onClick={() => onNavigate('home')}
+          onClick={() => handleNav('home')}
         >
           <span className="brand-cube">T 6th</span>
-          <span>KELOMPOK 6 · UI/UX</span>
+          <span className="brand-subtitle">KELOMPOK 6 · UI/UX</span>
         </button>
 
         <nav className="header-nav" aria-label="Navigasi Utama">
           <TextRollLink
             label="Beranda"
             isActive={activeView === 'home'}
-            onClick={() => onNavigate('home')}
+            onClick={() => handleNav('home')}
           />
           <TextRollLink
             label="Karya & Proposal"
             isActive={isWorksActive}
-            onClick={() => onNavigate('works')}
+            onClick={() => handleNav('works')}
           />
           <TextRollLink
             label="Anggota Tim"
             isActive={activeView === 'team'}
-            onClick={() => onNavigate('team')}
+            onClick={() => handleNav('team')}
           />
         </nav>
 
         <div className="header-actions">
-          <button type="button" className="btn btn-outline btn-sm" onClick={onOpenConfig}>
-            Atur Link & Tim
+          <button
+            type="button"
+            className="btn btn-outline btn-sm header-config-btn"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenConfig();
+            }}
+          >
+            Atur Link &amp; Tim
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-outline btn-sm mobile-menu-btn"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle menu navigasi"
+          >
+            {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
         </div>
       </div>
+
+      {/* Responsive Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="mobile-nav-drawer"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="container container-wide mobile-nav-list">
+              <button
+                type="button"
+                className={`mobile-nav-item ${activeView === 'home' ? 'is-active' : ''}`}
+                onClick={() => handleNav('home')}
+              >
+                Beranda
+              </button>
+              <button
+                type="button"
+                className={`mobile-nav-item ${isWorksActive ? 'is-active' : ''}`}
+                onClick={() => handleNav('works')}
+              >
+                Karya &amp; Proposal
+              </button>
+              <button
+                type="button"
+                className={`mobile-nav-item ${activeView === 'team' ? 'is-active' : ''}`}
+                onClick={() => handleNav('team')}
+              >
+                Anggota Tim
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ width: '100%', marginTop: 4 }}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenConfig();
+                }}
+              >
+                Atur Link &amp; Tim
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
