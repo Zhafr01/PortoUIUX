@@ -85,10 +85,10 @@ export function HeroSection({ portfolio, onNavigate }) {
             <TextScramble words={['KELOMPOK 06', 'SIXTH SENSES', 'PORTOFOLIO']} />
           </motion.div>
 
-          {/* Interactive big display headline: words stagger up */}
+          {/* Interactive big display headline: words stagger up centered */}
           <h1 className="hero-title hero-title-display" aria-label="Ruang Karya & Riset Antarmuka.">
             <motion.span
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '0 0.22em' }}
+              style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 0.24em' }}
               variants={staggerContainer}
               initial="hidden"
               animate="show"
@@ -150,9 +150,14 @@ export function HeroSection({ portfolio, onNavigate }) {
       </div>
 
       {/* #094 3D Angled Marquee piercing through centered Kelompok 6 gate */}
-      <div className="hero-marquee-wrap">
+      <motion.div
+        className="hero-marquee-wrap"
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
+      >
         <MarqueeBand />
-      </div>
+      </motion.div>
     </section>
   );
 }

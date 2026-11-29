@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react';
 import { ScaledPreviewFrame } from './ScaledPreviewFrame';
 
-// Stagger cascade
+// Stagger cascade (starts cleanly as #092 wipe uncovers)
 const CASCADE = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
+  show: { transition: { delayChildren: 0.24, staggerChildren: 0.09 } },
 };
 
 // Clip-path scan: sweeps left-to-right like a scanner
@@ -44,7 +44,7 @@ export function DetailView({ site, onBack }) {
         <motion.div
           initial={{ opacity: 0, y: -24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
           style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}
         >
           <button type="button" className="btn btn-outline" onClick={onBack}>

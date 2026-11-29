@@ -177,9 +177,9 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
         {/* Top bar: stamps down from above */}
         <motion.div
           className="team-sticky-topbar"
-          initial={{ opacity: 0, y: -40 }}
+          initial={{ opacity: 0, y: -36 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
         >
           <div>
             <span className="section-kicker" style={{ marginBottom: 2 }}>
@@ -225,22 +225,32 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
           </div>
         </motion.div>
 
-        {/* 2-Column Opposite-Direction Split Viewport - expands from center */}
+        {/* 2-Column Opposite-Direction Split Viewport - mirrors opposite-scroll entrance */}
         <motion.div
           className="team-split-viewport"
-          initial={{ opacity: 0, scaleX: 0.88, scaleY: 0.94 }}
-          animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35, delay: 0.28 }}
         >
-          {/* Left Column: Foto (slides UP) */}
-          <div className="team-split-col team-split-col-left">
+          {/* Left Column: Foto (enters upward from bottom) */}
+          <motion.div
+            className="team-split-col team-split-col-left"
+            initial={{ opacity: 0, y: 48 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
+          >
             {members.map((member, i) => (
               <MemberPhotoPanel key={`photo-${member.code}`} member={member} index={i} s={s} />
             ))}
-          </div>
+          </motion.div>
 
-          {/* Right Column: Nama + NIM (slides DOWN) */}
-          <div className="team-split-col team-split-col-right">
+          {/* Right Column: Nama + NIM (enters downward from top) */}
+          <motion.div
+            className="team-split-col team-split-col-right"
+            initial={{ opacity: 0, y: -48 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
+          >
             {members.map((member, i) => (
               <MemberInfoPanel
                 key={`info-${member.code}`}
@@ -250,10 +260,16 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
                 onOpenConfig={onOpenConfig}
               />
             ))}
-          </div>
+          </motion.div>
 
-          {/* White Center Divider + Interactive Dots */}
-          <div className="ms-divider" aria-label="Pilih Anggota Tim">
+          {/* White Center Divider + Interactive Dots expanding vertically */}
+          <motion.div
+            className="ms-divider"
+            aria-label="Pilih Anggota Tim"
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={{ scaleY: 1, opacity: 1 }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.38 }}
+          >
             {members.map((member, i) => (
               <button
                 key={`ms-dot-${member.code}`}
@@ -263,7 +279,7 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
                 title={`${member.name} (${member.nim})`}
               />
             ))}
-          </div>
+          </motion.div>
 
           {/* Opposite directional arrows while scrolling */}
           {dir !== 0 && (

@@ -3,11 +3,11 @@
   <rect x="4" y="4" width="56" height="56" rx="11" fill="#FF5A2C" />
   <text
     x="32"
-    y="40"
+    y="39"
     text-anchor="middle"
     fill="#070709"
     font-family="monospace"
-    font-size="24"
+    font-size="21"
     font-weight="800"
-  >T6</text>
+  >6th</text>
 </svg>

@@ -75,9 +75,9 @@ export function WebsiteAndProposalSection({
         {/* Compact Page Header - slides down from top */}
         <motion.div
           className="works-top-header"
-          initial={{ opacity: 0, y: -32 }}
+          initial={{ opacity: 0, y: -28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
         >
           <div>
             <h1 className="section-title" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)' }}>
@@ -122,18 +122,21 @@ export function WebsiteAndProposalSection({
           className="pair-switcher-grid"
           onPointerMove={handleCardsPointerMove}
           onPointerLeave={handleCardsPointerLeave}
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
         >
           {websites.map((site, idx) => {
             const doc = documents[idx];
             const isSelected = idx === activeIndex;
             return (
-              <div
+              <motion.div
                 key={site.id}
                 className={`website-card spotlight-card pair-card ${isSelected ? 'is-selected' : ''}`}
                 style={{ '--card-accent': site.accent }}
+                initial={{ opacity: 0, x: idx === 0 ? -24 : 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.34 + idx * 0.08 }}
                 onClick={() => setActiveIndex(idx)}
                 role="button"
                 tabIndex={0}
@@ -187,7 +190,7 @@ export function WebsiteAndProposalSection({
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </motion.div>
@@ -195,13 +198,18 @@ export function WebsiteAndProposalSection({
         {/* Side-by-Side or Focused Full-Width Workspace */}
         <motion.div
           className={`side-by-side-grid mode-${layoutMode}`}
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.22 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.44 }}
         >
           {/* LEFT: UI WEBSITE PREVIEW */}
           {layoutMode !== 'doc' && (
-            <div className="side-panel-box">
+            <motion.div
+              className="side-panel-box"
+              initial={{ opacity: 0, x: -20, y: 20 }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.46 }}
+            >
               <div className="preview-toolbar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span className="panel-dot" style={{ backgroundColor: activeSite?.accent }} />
@@ -271,12 +279,17 @@ export function WebsiteAndProposalSection({
                   </motion.div>
                 </AnimatePresence>
               </div>
-            </div>
+            </motion.div>
           )}
 
           {/* RIGHT: PROPOSAL GOOGLE DRIVE VIEWER */}
           {layoutMode !== 'web' && (
-            <div className="side-panel-box">
+            <motion.div
+              className="side-panel-box"
+              initial={{ opacity: 0, x: 20, y: 20 }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.54 }}
+            >
               <div className="preview-toolbar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span className="panel-dot" style={{ backgroundColor: '#FFC83D' }} />
@@ -323,7 +336,7 @@ export function WebsiteAndProposalSection({
                   </motion.div>
                 </AnimatePresence>
               </div>
-            </div>
+            </motion.div>
           )}
         </motion.div>
       </div>

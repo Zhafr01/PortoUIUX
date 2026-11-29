@@ -120,6 +120,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 14px;
@@ -135,6 +136,8 @@ button {
   color: var(--bg-pure);
   display: inline-grid;
   place-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -1539,6 +1542,13 @@ button {
   .btn-label-text,
   .avatar-hint {
     display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.03em;
   }
 }
 

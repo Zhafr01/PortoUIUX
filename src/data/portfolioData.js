@@ -1,5 +1,5 @@
 /**
- * Portfolio Configuration for Mata Kuliah UI/UX (T 6th / Kelompok 6)
+ * Portfolio Configuration for Mata Kuliah UI/UX (The Sixth / Kelompok 6)
  * Format: 2 UI Websites + 2 Proposals (Google Drive) + 4 Anggota Tim
  */
 
@@ -7,7 +7,7 @@ export const STORAGE_KEY = 'kelompok6_uiux_portfolio_links_v3';
 
 export const DEFAULT_PORTFOLIO = {
   course: 'Mata Kuliah UI/UX',
-  group: 'T 6th (Kelompok 6)',
+  group: 'The Sixth (Kelompok 6)',
   semester: '2026 · Studio Perancangan Antarmuka',
   tagline: '2 UI Website Akhir, 2 Dokumen Proposal Google Drive, dan 4 Anggota Kelompok 6.',
   members: [
