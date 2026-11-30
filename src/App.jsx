@@ -128,29 +128,6 @@ export default function App() {
         />
       )}
 
-      {view === 'works' && (
-        <footer className="site-footer">
-          <div className="container container-wide footer-wrap">
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-              <span>
-                <strong style={{ color: 'var(--text-main)' }}>Kelompok 6</strong> · Portofolio Mata Kuliah UI/UX
-              </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-                React + Framer Motion · 10 Motion Prompt Picks · Solid Black Theme (0 Gradients)
-              </span>
-            </div>
-
-            <div className="footer-motion-chips">
-              {portfolio.motionInventory.map((m) => (
-                <span className="footer-chip" key={m.id} title={`${m.name}: ${m.placement}`}>
-                  <strong style={{ color: 'var(--acc-coral)' }}>{m.id}</strong> {m.name}
-                </span>
-              ))}
-            </div>
-          </div>
-        </footer>
-      )}
-
       <ConfigModal
         open={configOpen}
         portfolio={portfolio}

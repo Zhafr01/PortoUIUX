@@ -646,8 +646,7 @@ button {
    ========================================================= */
 .works-page {
   min-height: 100vh;
-  padding: 84px 0 42px;
-  border-bottom: 1px solid var(--border);
+  padding: 84px 0 56px;
   overflow-x: clip;
 }
 
@@ -1308,34 +1307,6 @@ button {
 .field-input:focus {
   outline: none;
   border-color: var(--acc-coral);
-}
-
-/* FOOTER */
-.site-footer {
-  padding: 36px 0 48px;
-  background-color: var(--bg-pure);
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.footer-wrap {
-  display: grid;
-  gap: 16px;
-}
-
-.footer-motion-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.footer-chip {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background-color: var(--surface-1);
-  border: 1px solid var(--border);
 }
 
 @media (max-width: 1060px) {
