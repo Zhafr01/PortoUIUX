@@ -648,6 +648,7 @@ button {
   min-height: 100vh;
   padding: 84px 0 42px;
   border-bottom: 1px solid var(--border);
+  overflow-x: clip;
 }
 
 .works-top-header {
@@ -1217,6 +1218,7 @@ button {
 .detail-main {
   padding-top: 96px;
   padding-bottom: 64px;
+  overflow-x: clip;
 }
 
 .detail-highlights-card {
