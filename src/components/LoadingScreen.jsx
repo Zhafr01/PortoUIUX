@@ -1,54 +1,46 @@
 /**
- * LOADING SCREEN - Kinetic Blueprint Grid & Split-Shutter Slam
+ * LOADING SCREEN - Terminal Blueprint Kernel & Split-Shutter
  *
- * Deliberately paced (~4.4s) so every visual phase is unmistakable:
- * 1) Blueprint perimeter rulers draw in while 00..100% rolls smoothly + 4 big colored modules slam in sequentially.
- * 2) Modules pull inward to center & launch the bold offset The Sixth / SIXTH SENSES stamp.
- * 3) Heavy top & bottom split shutters glow coral/cobalt at the seam and slide smoothly apart.
+ * Establishes the OS/Terminal aesthetic shared across the entire site:
+ * 1) Perimeter blueprint grid + counter rolls 00 -> 100% while 4 terminal module windows boot.
+ * 2) Terminal windows merge into the offset The Sixth / SIXTH SENSES mark.
+ * 3) Heavy split shutters open apart, revealing the page elements compiling as individual terminals.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, animate } from 'framer-motion';
 
 const MODULES = [
   {
-    code: 'UI 01',
+    code: 'sys::web-01',
     title: 'KopiLoka',
-    meta: 'Ordering Flow',
+    cmd: '> compiling ordering flow [✓]',
     color: '#FF5A2C',
-    text: '#070709',
-    fromX: -200,
-    fromY: -120,
-    fromRot: -7,
+    fromX: -140,
+    fromY: -90,
   },
   {
-    code: 'UI 02',
+    code: 'sys::web-02',
     title: 'JalurKampus',
-    meta: 'Mobility Hub',
+    cmd: '> compiling mobility hub [✓]',
     color: '#2F6BEB',
-    text: '#FFFFFF',
-    fromX: 200,
-    fromY: -120,
-    fromRot: 7,
+    fromX: 140,
+    fromY: -90,
   },
   {
-    code: 'DOC 01+02',
+    code: 'sys::docs',
     title: '2 Proposal',
-    meta: 'Google Drive',
+    cmd: '> mounting gdrive viewer [✓]',
     color: '#FFC83D',
-    text: '#070709',
-    fromX: -200,
-    fromY: 120,
-    fromRot: 6,
+    fromX: -140,
+    fromY: 90,
   },
   {
-    code: 'TIM 04',
+    code: 'sys::team',
     title: 'Kelompok 6',
-    meta: '4 Anggota',
+    cmd: '> binding 4 team profiles [✓]',
     color: '#2EDBA8',
-    text: '#070709',
-    fromX: 200,
-    fromY: 120,
-    fromRot: -6,
+    fromX: 140,
+    fromY: 90,
   },
 ];
 
@@ -85,24 +77,23 @@ export function LoadingScreen({ onRevealStart, onDone }) {
       if (e.key === 'Escape') {
         setStage('open');
         triggerReveal();
-        window.setTimeout(finishNow, 500);
+        window.setTimeout(finishNow, 480);
       }
     };
     window.addEventListener('keydown', onKeyDown);
 
-    // Roll numerical blueprint counter cleanly 00 -> 100 over 1.75s
     const countCtrl = animate(0, 100, {
-      duration: 1.75,
+      duration: 1.38,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => setCounter(Math.round(latest)),
     });
 
-    const tEmblem = window.setTimeout(() => setStage('emblem'), 2150);
+    const tEmblem = window.setTimeout(() => setStage('emblem'), 1620);
     const tOpen = window.setTimeout(() => {
       setStage('open');
       triggerReveal();
-    }, 3450);
-    const tDone = window.setTimeout(() => finishNow(), 4450);
+    }, 2480);
+    const tDone = window.setTimeout(() => finishNow(), 3260);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
@@ -116,7 +107,7 @@ export function LoadingScreen({ onRevealStart, onDone }) {
   function handleSkipClick() {
     setStage('open');
     triggerReveal();
-    window.setTimeout(finishNow, 500);
+    window.setTimeout(finishNow, 480);
   }
 
   const isOpen = stage === 'open';
@@ -131,11 +122,11 @@ export function LoadingScreen({ onRevealStart, onDone }) {
         overflow: 'hidden',
       }}
     >
-      {/* Top & Bottom Heavy Split Shutters opening slowly */}
+      {/* Top & Bottom Heavy Split Shutters */}
       <motion.div
         initial={{ y: '0%' }}
         animate={{ y: isOpen ? '-103%' : '0%' }}
-        transition={{ duration: 0.92, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.74, ease: [0.76, 0, 0.24, 1] }}
         style={{
           position: 'absolute',
           top: 0,
@@ -143,13 +134,13 @@ export function LoadingScreen({ onRevealStart, onDone }) {
           right: 0,
           height: '50.5%',
           backgroundColor: '#070709',
-          borderBottom: isOpen ? '4px solid #FF5A2C' : '0px solid transparent',
+          borderBottom: isOpen ? '3px solid #FF5A2C' : '0px solid transparent',
         }}
       />
       <motion.div
         initial={{ y: '0%' }}
         animate={{ y: isOpen ? '103%' : '0%' }}
-        transition={{ duration: 0.92, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.74, ease: [0.76, 0, 0.24, 1] }}
         style={{
           position: 'absolute',
           bottom: 0,
@@ -157,14 +148,14 @@ export function LoadingScreen({ onRevealStart, onDone }) {
           right: 0,
           height: '50.5%',
           backgroundColor: '#070709',
-          borderTop: isOpen ? '4px solid #2F6BEB' : '0px solid transparent',
+          borderTop: isOpen ? '3px solid #2F6BEB' : '0px solid transparent',
         }}
       />
 
-      {/* Center Interactive Blueprint Stage */}
+      {/* Center Terminal Kernel Stage */}
       <motion.div
-        animate={{ opacity: isOpen ? 0 : 1, scale: isOpen ? 1.1 : 1 }}
-        transition={{ duration: 0.36, ease: 'easeOut' }}
+        animate={{ opacity: isOpen ? 0 : 1, scale: isOpen ? 1.06 : 1 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
         style={{
           position: 'relative',
           zIndex: 2,
@@ -175,65 +166,33 @@ export function LoadingScreen({ onRevealStart, onDone }) {
           padding: 'clamp(16px, 4vw, 48px)',
         }}
       >
-        {/* Blueprint Perimeter Ruler Lines */}
+        {/* Blueprint Perimeter Lines */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: 'absolute',
-            top: 24,
-            left: 24,
-            right: 24,
-            height: 1,
-            backgroundColor: '#2E2E3C',
-            transformOrigin: 'left center',
-          }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{ position: 'absolute', top: 24, left: 24, right: 24, height: 1, backgroundColor: '#262632', transformOrigin: 'left center' }}
         />
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: 'absolute',
-            bottom: 24,
-            left: 24,
-            right: 24,
-            height: 1,
-            backgroundColor: '#2E2E3C',
-            transformOrigin: 'right center',
-          }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{ position: 'absolute', bottom: 24, left: 24, right: 24, height: 1, backgroundColor: '#262632', transformOrigin: 'right center' }}
         />
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: 'absolute',
-            top: 24,
-            bottom: 24,
-            left: 24,
-            width: 1,
-            backgroundColor: '#2E2E3C',
-            transformOrigin: 'top center',
-          }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{ position: 'absolute', top: 24, bottom: 24, left: 24, width: 1, backgroundColor: '#262632', transformOrigin: 'top center' }}
         />
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            position: 'absolute',
-            top: 24,
-            bottom: 24,
-            right: 24,
-            width: 1,
-            backgroundColor: '#2E2E3C',
-            transformOrigin: 'bottom center',
-          }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          style={{ position: 'absolute', top: 24, bottom: 24, right: 24, width: 1, backgroundColor: '#262632', transformOrigin: 'bottom center' }}
         />
 
-        {/* Top Blueprint Telemetry Row */}
+        {/* Top Telemetry */}
         <div
           style={{
             position: 'absolute',
@@ -246,121 +205,99 @@ export function LoadingScreen({ onRevealStart, onDone }) {
             fontFamily: 'var(--font-mono, monospace)',
             fontSize: 11,
             color: '#A1A1AE',
-            letterSpacing: '0.1em',
+            letterSpacing: '0.08em',
           }}
         >
-          <span>BLUEPRINT // SIXTH SENSES</span>
-          <span style={{ color: '#2EDBA8' }}>0% GRADIENTS · SOLID UI</span>
+          <span>THE-SIXTH // KERNEL INIT</span>
+          <span style={{ color: '#2EDBA8' }}>ELEMENT RENDERER READY</span>
         </div>
 
-        {/* Central Choreography Stage */}
         <AnimatePresence mode="wait">
           {stage === 'assemble' && (
             <motion.div
               key="assemble-stage"
-              exit={{
-                scale: 0.18,
-                opacity: 0,
-                transition: { duration: 0.3, ease: [0.76, 0, 0.24, 1] },
-              }}
+              exit={{ scale: 0.25, opacity: 0, transition: { duration: 0.24, ease: [0.76, 0, 0.24, 1] } }}
               style={{
                 width: '100%',
-                maxWidth: 560,
+                maxWidth: 580,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 22,
+                gap: 18,
               }}
             >
-              {/* Huge live counter */}
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono, monospace)',
-                    fontSize: 'clamp(56px, 12vw, 108px)',
-                    fontWeight: 700,
-                    lineHeight: 0.9,
-                    color: '#FFFFFF',
-                    letterSpacing: '-0.04em',
-                  }}
-                >
-                  {String(counter).padStart(2, '0')}
-                </span>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono, monospace)',
-                    fontSize: 18,
-                    fontWeight: 700,
-                    color: '#FF5A2C',
-                  }}
-                >
-                  %
-                </span>
+              {/* Counter + Boot Command */}
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: 8 }}>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-mono, monospace)',
+                      fontSize: 'clamp(48px, 10vw, 88px)',
+                      fontWeight: 700,
+                      lineHeight: 0.9,
+                      color: '#FFFFFF',
+                      letterSpacing: '-0.04em',
+                    }}
+                  >
+                    {String(counter).padStart(2, '0')}
+                  </span>
+                  <span style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 16, fontWeight: 700, color: '#FF5A2C' }}>
+                    %
+                  </span>
+                </div>
+                <div style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 11, color: '#A1A1AE', marginTop: 8 }}>
+                  › assembling sixth-senses terminal nodes...
+                </div>
               </div>
 
-              {/* 4 Colored Modular Blocks Slamming into 2x2 Lock */}
+              {/* 4 Terminal Module Cards */}
               <div
                 style={{
                   width: '100%',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                  gap: 14,
+                  gap: 12,
                 }}
               >
                 {MODULES.map((m, i) => (
                   <motion.div
                     key={m.code}
-                    initial={{
-                      opacity: 0,
-                      x: m.fromX,
-                      y: m.fromY,
-                      rotate: m.fromRot,
-                      scale: 0.65,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      x: 0,
-                      y: 0,
-                      rotate: 0,
-                      scale: 1,
-                    }}
-                    transition={{
-                      duration: 0.66,
-                      ease: [0.22, 1, 0.36, 1],
-                      delay: 0.18 + i * 0.2,
-                    }}
+                    initial={{ opacity: 0, x: m.fromX, y: m.fromY, scale: 0.72 }}
+                    animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                    transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1], delay: 0.12 + i * 0.15 }}
                     style={{
-                      backgroundColor: m.color,
-                      color: m.text,
+                      backgroundColor: '#0A0A0F',
+                      border: `1px solid ${m.color}`,
                       borderRadius: 10,
-                      padding: 'clamp(12px, 2.2vw, 18px)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      minHeight: 'clamp(78px, 12vw, 100px)',
+                      overflow: 'hidden',
                     }}
                   >
                     <div
                       style={{
                         display: 'flex',
-                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 6,
+                        padding: '6px 10px',
+                        backgroundColor: '#111118',
+                        borderBottom: '1px solid #22222C',
                         fontFamily: 'var(--font-mono, monospace)',
                         fontSize: 10,
-                        fontWeight: 700,
-                        opacity: 0.88,
+                        color: m.color,
                       }}
                     >
-                      <span>{m.code}</span>
-                      <span>+</span>
+                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#FF5A2C' }} />
+                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#FFC83D' }} />
+                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#2EDBA8' }} />
+                      <span style={{ marginLeft: 4, fontWeight: 700 }}>{m.code}</span>
                     </div>
-                    <div>
+                    <div style={{ padding: '12px 12px 14px' }}>
                       <strong
                         style={{
                           display: 'block',
                           fontFamily: 'var(--font-display, sans-serif)',
-                          fontSize: 'clamp(15px, 2.6vw, 20px)',
-                          fontWeight: 800,
-                          lineHeight: 1.1,
+                          fontSize: 'clamp(14px, 2.4vw, 18px)',
+                          color: '#FFFFFF',
+                          marginBottom: 4,
                         }}
                       >
                         {m.title}
@@ -369,10 +306,10 @@ export function LoadingScreen({ onRevealStart, onDone }) {
                         style={{
                           fontFamily: 'var(--font-mono, monospace)',
                           fontSize: 10,
-                          opacity: 0.88,
+                          color: m.color,
                         }}
                       >
-                        {m.meta}
+                        {m.cmd}
                       </span>
                     </div>
                   </motion.div>
@@ -384,22 +321,21 @@ export function LoadingScreen({ onRevealStart, onDone }) {
           {stage !== 'assemble' && (
             <motion.div
               key="emblem-stage"
-              initial={{ opacity: 0, scale: 0.34, y: 24 }}
+              initial={{ opacity: 0, scale: 0.42, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 18,
+                gap: 16,
               }}
             >
-              {/* Solid Offset-Shadow Portal Stamp */}
               <div style={{ position: 'relative' }}>
                 <motion.div
                   initial={{ x: 0, y: 0 }}
-                  animate={{ x: -12, y: 12 }}
-                  transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+                  animate={{ x: -10, y: 10 }}
+                  transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1], delay: 0.14 }}
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -413,7 +349,7 @@ export function LoadingScreen({ onRevealStart, onDone }) {
                     backgroundColor: '#0A0A0E',
                     border: '2px solid #FFFFFF',
                     borderRadius: 14,
-                    padding: '18px 38px',
+                    padding: '16px 34px',
                     textAlign: 'center',
                   }}
                 >
@@ -421,7 +357,7 @@ export function LoadingScreen({ onRevealStart, onDone }) {
                     style={{
                       fontFamily: 'var(--font-display, sans-serif)',
                       fontWeight: 800,
-                      fontSize: 'clamp(32px, 7vw, 58px)',
+                      fontSize: 'clamp(30px, 6.5vw, 52px)',
                       color: '#FFFFFF',
                       lineHeight: 1,
                       letterSpacing: '-0.02em',
@@ -434,12 +370,12 @@ export function LoadingScreen({ onRevealStart, onDone }) {
               </div>
 
               <motion.span
-                initial={{ letterSpacing: '0.68em', opacity: 0 }}
+                initial={{ letterSpacing: '0.58em', opacity: 0 }}
                 animate={{ letterSpacing: '0.26em', opacity: 1 }}
-                transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+                transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
                 style={{
                   fontFamily: 'var(--font-mono, monospace)',
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: 700,
                   color: '#FFC83D',
                   textTransform: 'uppercase',
@@ -451,7 +387,7 @@ export function LoadingScreen({ onRevealStart, onDone }) {
           )}
         </AnimatePresence>
 
-        {/* Skip Intro Button */}
+        {/* Skip */}
         <button
           type="button"
           onClick={handleSkipClick}

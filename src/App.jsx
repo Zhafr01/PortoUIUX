@@ -51,13 +51,13 @@ export default function App() {
 
       window.setTimeout(() => {
         setPageReady(true);
-      }, 320);
+      }, 210);
 
       window.setTimeout(() => {
         setWipePhase('idle');
         wipeLockRef.current = false;
-      }, 650);
-    }, 520);
+      }, 620);
+    }, 500);
   }
 
   const activeDetailSite = portfolio.websites.find((w) => w.id === view);

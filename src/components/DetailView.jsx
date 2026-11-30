@@ -1,53 +1,94 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react';
 import { ScaledPreviewFrame } from './ScaledPreviewFrame';
+import { TerminalCurtain, TerminalRenderBox, useTerminalRender } from './TerminalRenderBox';
+
+function DetailMetricCard({ metric, index, accent, ready }) {
+  const term = useTerminalRender({
+    ready,
+    delay: 320 + index * 140,
+    duration: 720,
+  });
+
+  return (
+    <div className="spotlight-card" style={{ minHeight: 110 }}>
+      <div style={{ opacity: term.isDone ? 1 : 0, transition: 'opacity 0.22s ease' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>
+          {metric.label}
+        </span>
+        <strong style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: accent, display: 'block', marginTop: 8 }}>
+          {metric.value}
+        </strong>
+      </div>
+
+      <AnimatePresence>
+        {!term.isDone && (
+          <TerminalCurtain
+            key={`metric-curtain-${index}`}
+            phase={term.phase}
+            pct={term.pct}
+            accent={accent}
+            label={`metric::0${index + 1}`}
+            logs={[`reading ${metric.label}...`, `parsed -> ${metric.value}`]}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 // Opened via #092 Page Transition left-to-right wipe
 export function DetailView({ site, onBack, ready = true }) {
   const [vp, setVp] = useState('desktop');
+  const highlightsTerm = useTerminalRender({ ready, delay: 720, duration: 800 });
+  const previewTerm = useTerminalRender({ ready, delay: 880, duration: 920 });
 
   if (!site) return null;
 
   return (
     <main className="detail-main">
       <div className="container container-wide">
-        {/* Top bar slides slowly down from top */}
-        <motion.div
-          initial={{ opacity: 0, y: -48 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -48 }}
-          transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}
+        <TerminalRenderBox
+          ready={ready}
+          delay={40}
+          duration={580}
+          compact
+          accent="#2F6BEB"
+          label="detail::nav"
+          logs={['binding return route & live url...']}
+          style={{ marginBottom: 24 }}
         >
-          <button type="button" className="btn btn-outline" onClick={onBack}>
-            <ArrowLeft size={16} /> Kembali ke Karya &amp; Proposal
-          </button>
-          <a
-            className="btn btn-primary"
-            style={{ backgroundColor: site.accent }}
-            href={site.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ExternalLink size={15} /> Kunjungi Website Langsung
-          </a>
-        </motion.div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+            <button type="button" className="btn btn-outline" onClick={onBack}>
+              <ArrowLeft size={16} /> Kembali ke Karya &amp; Proposal
+            </button>
+            <a
+              className="btn btn-primary"
+              style={{ backgroundColor: site.accent }}
+              href={site.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink size={15} /> Kunjungi Website Langsung
+            </a>
+          </div>
+        </TerminalRenderBox>
 
-        {/* Accent Banner Block Sweep across Case Study Headline */}
-        <div className="detail-headline-wrap" style={{ marginBottom: 24 }}>
-          <motion.div
-            className="detail-title-wipe"
-            style={{ backgroundColor: site.accent }}
-            aria-hidden="true"
-            initial={{ x: '-106%' }}
-            animate={ready ? { x: ['-106%', '0%', '106%'] } : { x: '-106%' }}
-            transition={{ duration: 0.96, times: [0, 0.44, 1], ease: [0.65, 0, 0.35, 1], delay: 0.12 }}
-          />
-          <motion.div
-            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-            animate={ready ? { opacity: 1, clipPath: 'inset(0 0% 0 0)' } : { opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: 0.38 }}
-          >
+        <TerminalRenderBox
+          ready={ready}
+          delay={160}
+          duration={760}
+          accent={site.accent}
+          label={`case-study::web-${site.index}`}
+          logs={[
+            `loading ${site.title}...`,
+            `rendering ${site.category}`,
+            'case study summary ready [OK]'
+          ]}
+          style={{ marginBottom: 24 }}
+        >
+          <div>
             <span className="section-kicker" style={{ color: site.accent }}>
               STUDI KASUS WEB {site.index} · {site.category}
             </span>
@@ -55,79 +96,95 @@ export function DetailView({ site, onBack, ready = true }) {
               {site.title}
             </h1>
             <p className="hero-desc">{site.summary}</p>
-          </motion.div>
-        </div>
+          </div>
+        </TerminalRenderBox>
 
-        {/* Metrics: Deliberate Sequential 1-2-3 3D Flip-Up Cards */}
         <div className="metrics-grid" style={{ marginBottom: 28 }}>
           {site.metrics.map((m, idx) => (
-            <motion.div
-              className="spotlight-card"
+            <DetailMetricCard
               key={m.label}
-              style={{ minHeight: 110, transformPerspective: 900 }}
-              initial={{ opacity: 0, y: 56, rotateX: 46, scale: 0.8 }}
-              animate={ready ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : { opacity: 0, y: 56, rotateX: 46, scale: 0.8 }}
-              transition={{ duration: 0.76, ease: [0.22, 1, 0.36, 1], delay: 0.44 + idx * 0.18 }}
-            >
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>
-                {m.label}
-              </span>
-              <strong style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: site.accent, display: 'block', marginTop: 8 }}>
-                {m.value}
-              </strong>
-            </motion.div>
+              metric={m}
+              index={idx}
+              accent={site.accent}
+              ready={ready}
+            />
           ))}
         </div>
 
-        {/* Highlights card slides in from left */}
-        <motion.div
-          className="detail-highlights-card"
-          initial={{ opacity: 0, x: -72 }}
-          animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -72 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.85 }}
-        >
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 12 }}>
-            Poin Utama Perancangan UI/UX
-          </h2>
-          <ul style={{ paddingLeft: 20, display: 'grid', gap: 8, color: 'var(--text-muted)' }}>
-            {site.highlights.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
-        </motion.div>
+        <div className="detail-highlights-card">
+          <div style={{ opacity: highlightsTerm.isDone ? 1 : 0, transition: 'opacity 0.24s ease' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 12 }}>
+              Poin Utama Perancangan UI/UX
+            </h2>
+            <ul style={{ paddingLeft: 20, display: 'grid', gap: 8, color: 'var(--text-muted)' }}>
+              {site.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Live preview stage unfolds downward slowly like a shutter */}
-        <motion.div
-          className="live-preview-shell"
-          initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-          animate={ready ? { opacity: 1, clipPath: 'inset(0 0 0% 0)' } : { opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-          transition={{ duration: 0.94, ease: [0.22, 1, 0.36, 1], delay: 1.02 }}
-        >
-          <div className="preview-toolbar">
-            <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-              LIVE PREVIEW · {site.url}
-            </strong>
-            <div className="viewport-controls">
-              <button type="button" className={`vp-btn ${vp === 'desktop' ? 'is-active' : ''}`} onClick={() => setVp('desktop')}>
-                <Monitor size={13} /> Desktop 1280px
-              </button>
-              <button type="button" className={`vp-btn ${vp === 'tablet' ? 'is-active' : ''}`} onClick={() => setVp('tablet')}>
-                <Tablet size={13} /> Tablet
-              </button>
-              <button type="button" className={`vp-btn ${vp === 'mobile' ? 'is-active' : ''}`} onClick={() => setVp('mobile')}>
-                <Smartphone size={13} /> Mobile
-              </button>
+          <AnimatePresence>
+            {!highlightsTerm.isDone && (
+              <TerminalCurtain
+                key="detail-highlights-curtain"
+                phase={highlightsTerm.phase}
+                pct={highlightsTerm.pct}
+                accent="#2EDBA8"
+                label="detail::highlights"
+                logs={[
+                  'compiling UX design highlights...',
+                  `mounting ${site.highlights.length} insights [OK]`
+                ]}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="live-preview-shell">
+          <div style={{ opacity: previewTerm.isDone ? 1 : 0, transition: 'opacity 0.24s ease' }}>
+            <div className="preview-toolbar">
+              <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+                LIVE PREVIEW · {site.url}
+              </strong>
+              <div className="viewport-controls">
+                <button type="button" className={`vp-btn ${vp === 'desktop' ? 'is-active' : ''}`} onClick={() => setVp('desktop')}>
+                  <Monitor size={13} /> Desktop 1280px
+                </button>
+                <button type="button" className={`vp-btn ${vp === 'tablet' ? 'is-active' : ''}`} onClick={() => setVp('tablet')}>
+                  <Tablet size={13} /> Tablet
+                </button>
+                <button type="button" className={`vp-btn ${vp === 'mobile' ? 'is-active' : ''}`} onClick={() => setVp('mobile')}>
+                  <Smartphone size={13} /> Mobile
+                </button>
+              </div>
+            </div>
+            <div className="iframe-stage">
+              <ScaledPreviewFrame
+                src={site.url}
+                title={`Detail Preview ${site.title}`}
+                viewport={vp}
+                height={580}
+              />
             </div>
           </div>
-          <div className="iframe-stage">
-            <ScaledPreviewFrame
-              src={site.url}
-              title={`Detail Preview ${site.title}`}
-              viewport={vp}
-              height={580}
-            />
-          </div>
-        </motion.div>
+
+          <AnimatePresence>
+            {!previewTerm.isDone && (
+              <TerminalCurtain
+                key="detail-preview-curtain"
+                phase={previewTerm.phase}
+                pct={previewTerm.pct}
+                accent={site.accent}
+                label={`detail::live-preview`}
+                logs={[
+                  `booting ${site.url}...`,
+                  'attaching viewport switcher [Desktop | Tablet | Mobile]',
+                  'sandbox frame ready [OK]'
+                ]}
+              />
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </main>
   );
