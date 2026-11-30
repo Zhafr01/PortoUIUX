@@ -41,7 +41,7 @@ export default function App() {
     wipeLockRef.current = true;
     setWipePhase('covering');
 
-    // #092: Enter over 0.48s -> brief cover beat -> uncover over 0.62s while page choreographs visibly
+    // #092: Enter over 0.48s -> brief cover beat -> uncover over 0.62s while terminal blocks render visibly
     window.setTimeout(() => {
       setPageReady(false);
       setView(targetView);
