@@ -6,18 +6,34 @@ import { ArrowDown, ArrowUp, Camera, Edit3 } from 'lucide-react';
 // Page 3: Sticky Split-Scroll ("stay disitu" saat discroll!)
 // Left Column = Foto Anggota (moves UP: (i - s) * 100%)
 // Right Column = Nama, NIM, & Peran (moves DOWN: (s - i) * 100%)
-function MemberPhotoPanel({ member, index, s }) {
+function MemberPhotoPanel({ member, index, s, ready }) {
   const y = useTransform(s, (val) => `${(index - val) * 100}%`);
 
   return (
     <motion.div className="split-panel split-panel-photo" style={{ y }}>
-      <div className="photo-frame" style={{ borderColor: member.accent }}>
+      <motion.div
+        className="photo-frame"
+        style={{ borderColor: member.accent }}
+        initial={index === 0 ? { opacity: 0, scale: 0.82 } : false}
+        animate={index === 0 ? (ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.82 }) : false}
+        transition={{ type: 'spring', stiffness: 280, damping: 22, delay: 0.24 }}
+      >
         <div className="photo-frame-top">
           <span style={{ color: member.accent }}>ANGGOTA {member.code}</span>
           <span>KELOMPOK 06 · UI/UX</span>
         </div>
 
-        <div className="photo-box">
+        {/* Camera Iris Shutter opening deliberately on entry */}
+        <motion.div
+          className="photo-box"
+          initial={index === 0 ? { clipPath: 'inset(46% 46% 46% 46%)' } : false}
+          animate={
+            index === 0
+              ? (ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : { clipPath: 'inset(46% 46% 46% 46%)' })
+              : false
+          }
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.52 }}
+        >
           {member.photoUrl ? (
             <img src={member.photoUrl} alt={member.name} className="member-photo-img" />
           ) : (
@@ -48,13 +64,13 @@ function MemberPhotoPanel({ member, index, s }) {
               </span>
             </div>
           )}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }
 
-function MemberInfoPanel({ member, index, s, onOpenConfig }) {
+function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
   const y = useTransform(s, (val) => `${(val - index) * 100}%`);
   const cardRef = useRef(null);
 
@@ -87,20 +103,34 @@ function MemberInfoPanel({ member, index, s, onOpenConfig }) {
         </div>
 
         <div className="spotlight-content" style={{ gap: 16 }}>
-          <span
+          <motion.span
             className="role-pill"
             style={{ color: member.accent, borderColor: member.accent }}
+            initial={index === 0 ? { opacity: 0, x: 48 } : false}
+            animate={index === 0 ? (ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 48 }) : false}
+            transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
           >
             MEMBER {member.code} / 04
-          </span>
+          </motion.span>
 
-          <div>
+          <motion.div
+            initial={index === 0 ? { opacity: 0, x: 56 } : false}
+            animate={index === 0 ? (ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 56 }) : false}
+            transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1], delay: 0.56 }}
+          >
             <span className="member-nim-badge" style={{ backgroundColor: member.accent, color: '#070709' }}>
               NIM · {member.nim}
             </span>
-          </div>
+          </motion.div>
 
-          <h3 className="member-name-display">{member.name}</h3>
+          <motion.h3
+            className="member-name-display"
+            initial={index === 0 ? { opacity: 0, y: 32 } : false}
+            animate={index === 0 ? (ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }) : false}
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: 0.66 }}
+          >
+            {member.name}
+          </motion.h3>
 
           <strong style={{ fontSize: 16, color: member.accent }}>{member.role}</strong>
 
@@ -119,7 +149,7 @@ function MemberInfoPanel({ member, index, s, onOpenConfig }) {
   );
 }
 
-export function TeamSplitScroll({ members, onOpenConfig }) {
+export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dir, setDir] = useState(0);
@@ -174,12 +204,12 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
       aria-label="Anggota Tim Kelompok 6"
     >
       <div className="team-split-sticky">
-        {/* Top bar: stamps down from above */}
+        {/* Top bar: stamps down slowly from top edge */}
         <motion.div
           className="team-sticky-topbar"
-          initial={{ opacity: 0, y: -36 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+          initial={{ opacity: 0, y: -72 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -72 }}
+          transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
         >
           <div>
             <span className="section-kicker" style={{ marginBottom: 2 }}>
@@ -225,31 +255,26 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
           </div>
         </motion.div>
 
-        {/* 2-Column Opposite-Direction Split Viewport - mirrors opposite-scroll entrance */}
-        <motion.div
-          className="team-split-viewport"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.35, delay: 0.28 }}
-        >
-          {/* Left Column: Foto (enters upward from bottom) */}
+        {/* 2-Column Full Opposite Mechanical Split Entry */}
+        <div className="team-split-viewport">
+          {/* Left Column: Foto slides UP from 105% bottom edge */}
           <motion.div
             className="team-split-col team-split-col-left"
-            initial={{ opacity: 0, y: 48 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
+            initial={{ y: '105%' }}
+            animate={ready ? { y: '0%' } : { y: '105%' }}
+            transition={{ duration: 1.04, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
           >
             {members.map((member, i) => (
-              <MemberPhotoPanel key={`photo-${member.code}`} member={member} index={i} s={s} />
+              <MemberPhotoPanel key={`photo-${member.code}`} member={member} index={i} s={s} ready={ready} />
             ))}
           </motion.div>
 
-          {/* Right Column: Nama + NIM (enters downward from top) */}
+          {/* Right Column: Nama + NIM drops DOWN from -105% top edge */}
           <motion.div
             className="team-split-col team-split-col-right"
-            initial={{ opacity: 0, y: -48 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
+            initial={{ y: '-105%' }}
+            animate={ready ? { y: '0%' } : { y: '-105%' }}
+            transition={{ duration: 1.04, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
           >
             {members.map((member, i) => (
               <MemberInfoPanel
@@ -257,18 +282,20 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
                 member={member}
                 index={i}
                 s={s}
+                ready={ready}
                 onOpenConfig={onOpenConfig}
               />
             ))}
           </motion.div>
 
-          {/* White Center Divider + Interactive Dots expanding vertically */}
+          {/* White Center Laser Divider shoots down vertically */}
           <motion.div
             className="ms-divider"
             aria-label="Pilih Anggota Tim"
-            initial={{ scaleY: 0, opacity: 0 }}
-            animate={{ scaleY: 1, opacity: 1 }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.38 }}
+            initial={{ scaleY: 0 }}
+            animate={ready ? { scaleY: 1 } : { scaleY: 0 }}
+            style={{ transformOrigin: 'top center' }}
+            transition={{ duration: 0.88, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
           >
             {members.map((member, i) => (
               <button
@@ -288,7 +315,7 @@ export function TeamSplitScroll({ members, onOpenConfig }) {
               <span className="ms-arrow-pill">{dir > 0 ? '↓' : '↑'}</span>
             </div>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

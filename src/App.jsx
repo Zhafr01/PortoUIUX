@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { MotionConfig, motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { loadPortfolioData } from './data/portfolioData';
 import { HideOnScrollHeader, PageTransitionWipe } from './components/MotionPrimitives';
 import { HeroSection } from './components/HeroSection';
@@ -14,7 +14,9 @@ export default function App() {
   const [view, setView] = useState('home'); // 'home' | 'works' | 'team' | 'web-01' | 'web-02'
   const [wipePhase, setWipePhase] = useState('idle'); // 'idle' | 'covering' | 'uncovering'
   const [configOpen, setConfigOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loaderMounted, setLoaderMounted] = useState(true);
+  const [pageReady, setPageReady] = useState(false);
+  const [visitKey, setVisitKey] = useState(0);
   const wipeLockRef = useRef(false);
 
   const { scrollYProgress } = useScroll();
@@ -30,6 +32,8 @@ export default function App() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setView(targetView);
+      setVisitKey((k) => k + 1);
+      setPageReady(true);
       window.scrollTo(0, 0);
       return;
     }
@@ -37,28 +41,39 @@ export default function App() {
     wipeLockRef.current = true;
     setWipePhase('covering');
 
-    // #092: Enter over 0.4s -> swap page while covered -> exit over 0.45s
+    // #092: Enter over 0.48s -> brief cover beat -> uncover over 0.62s while page choreographs visibly
     window.setTimeout(() => {
+      setPageReady(false);
       setView(targetView);
+      setVisitKey((k) => k + 1);
       window.scrollTo({ top: 0, behavior: 'instant' });
       setWipePhase('uncovering');
 
       window.setTimeout(() => {
+        setPageReady(true);
+      }, 320);
+
+      window.setTimeout(() => {
         setWipePhase('idle');
         wipeLockRef.current = false;
-      }, 470);
-    }, 430);
+      }, 650);
+    }, 520);
   }
 
   const activeDetailSite = portfolio.websites.find((w) => w.id === view);
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {loading && <LoadingScreen key="loader" onDone={() => setLoading(false)} />}
-      </AnimatePresence>
+      {loaderMounted && (
+        <LoadingScreen
+          onRevealStart={() => setPageReady(true)}
+          onDone={() => {
+            setPageReady(true);
+            setLoaderMounted(false);
+          }}
+        />
+      )}
 
-      {!loading && <>
       {view !== 'home' && <motion.div className="scroll-progress-bar" style={{ scaleX }} />}
       <PageTransitionWipe phase={wipePhase} />
 
@@ -70,15 +85,22 @@ export default function App() {
 
       {view === 'home' && (
         <main>
-          <HeroSection portfolio={portfolio} onNavigate={(nextView) => runPageTransition(nextView)} />
+          <HeroSection
+            key={`home-${visitKey}`}
+            portfolio={portfolio}
+            ready={pageReady}
+            onNavigate={(nextView) => runPageTransition(nextView)}
+          />
         </main>
       )}
 
       {view === 'works' && (
         <main>
           <WebsiteAndProposalSection
+            key={`works-${visitKey}`}
             websites={portfolio.websites}
             documents={portfolio.documents}
+            ready={pageReady}
             onOpenDetail={(webId) => runPageTransition(webId)}
             onOpenConfig={() => setConfigOpen(true)}
             onNavigate={(nextView) => runPageTransition(nextView)}
@@ -89,14 +111,21 @@ export default function App() {
       {view === 'team' && (
         <main>
           <TeamSplitScroll
+            key={`team-${visitKey}`}
             members={portfolio.members}
+            ready={pageReady}
             onOpenConfig={() => setConfigOpen(true)}
           />
         </main>
       )}
 
       {(view === 'web-01' || view === 'web-02') && (
-        <DetailView site={activeDetailSite} onBack={() => runPageTransition('works')} />
+        <DetailView
+          key={`detail-${view}-${visitKey}`}
+          site={activeDetailSite}
+          ready={pageReady}
+          onBack={() => runPageTransition('works')}
+        />
       )}
 
       {view === 'works' && (
@@ -128,7 +157,6 @@ export default function App() {
         onClose={() => setConfigOpen(false)}
         onSave={() => setPortfolio(loadPortfolioData())}
       />
-      </>}
     </MotionConfig>
   );
 }

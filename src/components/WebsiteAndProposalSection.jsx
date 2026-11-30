@@ -24,7 +24,8 @@ export function WebsiteAndProposalSection({
   documents,
   onOpenDetail,
   onOpenConfig,
-  onNavigate
+  onNavigate,
+  ready = true
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [layoutMode, setLayoutMode] = useState('split');
@@ -72,19 +73,37 @@ export function WebsiteAndProposalSection({
   return (
     <section className="works-page">
       <div className="container container-wide">
-        {/* Compact Page Header - slides down from top */}
+        {/* 4-Color Blueprint Accent Rule drawing slowly across top */}
         <motion.div
-          className="works-top-header"
-          initial={{ opacity: 0, y: -28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+          className="works-accent-rule"
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          animate={ready ? { scaleX: 1 } : { scaleX: 0 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
         >
-          <div>
+          <span style={{ backgroundColor: '#FF5A2C', borderRadius: 999 }} />
+          <span style={{ backgroundColor: '#2F6BEB', borderRadius: 999 }} />
+          <span style={{ backgroundColor: '#2EDBA8', borderRadius: 999 }} />
+          <span style={{ backgroundColor: '#FFC83D', borderRadius: 999 }} />
+        </motion.div>
+
+        {/* Compact Page Header */}
+        <div className="works-top-header">
+          <motion.div
+            initial={{ opacity: 0, x: -72 }}
+            animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -72 }}
+            transition={{ duration: 0.74, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          >
             <h1 className="section-title" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)' }}>
               2 UI Website &amp; 2 Proposal
             </h1>
-          </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          </motion.div>
+          <motion.div
+            style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}
+            initial={{ opacity: 0, x: 72 }}
+            animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 72 }}
+            transition={{ duration: 0.74, ease: [0.22, 1, 0.36, 1], delay: 0.14 }}
+          >
             <div className="layout-mode-group" role="group" aria-label="Mode tampilan">
               {LAYOUT_MODES.map((m) => {
                 const active = layoutMode === m.id;
@@ -113,18 +132,15 @@ export function WebsiteAndProposalSection({
             <button type="button" className="btn btn-outline btn-sm" onClick={() => onNavigate('team')}>
               4 Orang Tim →
             </button>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
-        {/* Clean 2-Pair Selector Strip (#155 Image swap on hover + #154 Spotlight hover) */}
-        <motion.div
+        {/* Clean 2-Pair Selector Strip with 3D Hinged Card Flip-In */}
+        <div
           ref={cardsWrapRef}
           className="pair-switcher-grid"
           onPointerMove={handleCardsPointerMove}
           onPointerLeave={handleCardsPointerLeave}
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
         >
           {websites.map((site, idx) => {
             const doc = documents[idx];
@@ -133,10 +149,10 @@ export function WebsiteAndProposalSection({
               <motion.div
                 key={site.id}
                 className={`website-card spotlight-card pair-card ${isSelected ? 'is-selected' : ''}`}
-                style={{ '--card-accent': site.accent }}
-                initial={{ opacity: 0, x: idx === 0 ? -24 : 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1], delay: 0.34 + idx * 0.08 }}
+                style={{ '--card-accent': site.accent, transformPerspective: 900 }}
+                initial={{ opacity: 0, rotateX: -54, y: 58, scale: 0.88 }}
+                animate={ready ? { opacity: 1, rotateX: 0, y: 0, scale: 1 } : { opacity: 0, rotateX: -54, y: 58, scale: 0.88 }}
+                transition={{ duration: 0.76, ease: [0.22, 1, 0.36, 1], delay: 0.18 + idx * 0.2 }}
                 onClick={() => setActiveIndex(idx)}
                 role="button"
                 tabIndex={0}
@@ -193,23 +209,31 @@ export function WebsiteAndProposalSection({
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
 
-        {/* Side-by-Side or Focused Full-Width Workspace */}
-        <motion.div
-          className={`side-by-side-grid mode-${layoutMode}`}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.44 }}
-        >
+        {/* Side-by-Side or Focused Full-Width Workspace with Colored Shutter Peel */}
+        <div className={`side-by-side-grid mode-${layoutMode}`}>
           {/* LEFT: UI WEBSITE PREVIEW */}
           {layoutMode !== 'doc' && (
             <motion.div
               className="side-panel-box"
-              initial={{ opacity: 0, x: -20, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.46 }}
+              initial={{ opacity: 0, x: -96 }}
+              animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -96 }}
+              transition={{ duration: 0.82, ease: [0.22, 1, 0.36, 1], delay: 0.28 }}
             >
+              <motion.div
+                key={`web-shutter-${activeSite?.id}`}
+                className="panel-shutter"
+                style={{ backgroundColor: activeSite?.accent || '#FF5A2C' }}
+                aria-hidden="true"
+                initial={{ scaleY: 1 }}
+                animate={ready ? { scaleY: 0 } : { scaleY: 1 }}
+                transition={{ duration: 1.02, ease: [0.76, 0, 0.24, 1], delay: 0.42 }}
+              >
+                <span className="panel-shutter-tag">
+                  UI {activeSite?.index} · LIVE PREVIEW
+                </span>
+              </motion.div>
               <div className="preview-toolbar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span className="panel-dot" style={{ backgroundColor: activeSite?.accent }} />
@@ -286,10 +310,23 @@ export function WebsiteAndProposalSection({
           {layoutMode !== 'web' && (
             <motion.div
               className="side-panel-box"
-              initial={{ opacity: 0, x: 20, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.54 }}
+              initial={{ opacity: 0, x: 96 }}
+              animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 96 }}
+              transition={{ duration: 0.82, ease: [0.22, 1, 0.36, 1], delay: 0.38 }}
             >
+              <motion.div
+                key={`doc-shutter-${activeDoc?.id}`}
+                className="panel-shutter"
+                style={{ backgroundColor: '#FFC83D' }}
+                aria-hidden="true"
+                initial={{ scaleY: 1 }}
+                animate={ready ? { scaleY: 0 } : { scaleY: 1 }}
+                transition={{ duration: 1.02, ease: [0.76, 0, 0.24, 1], delay: 0.56 }}
+              >
+                <span className="panel-shutter-tag">
+                  {activeDoc?.index} · GOOGLE DRIVE
+                </span>
+              </motion.div>
               <div className="preview-toolbar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span className="panel-dot" style={{ backgroundColor: '#FFC83D' }} />
@@ -338,7 +375,7 @@ export function WebsiteAndProposalSection({
               </div>
             </motion.div>
           )}
-        </motion.div>
+        </div>
       </div>
 
       {/* Fullscreen 1:1 Desktop Website Modal */}

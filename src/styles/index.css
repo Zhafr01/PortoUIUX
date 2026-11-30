@@ -1539,10 +1539,116 @@ button {
     font-size: 17px !important;
   }
 
+  .hero-corner-bracket {
+    width: 14px;
+    height: 14px;
+  }
+
   .btn-label-text,
   .avatar-hint {
     display: none;
   }
+}
+
+/* Kinetic animation helpers (solid black theme, 0 gradients) */
+.hero-word-mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.06em;
+}
+
+.hero-word-wiper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-corner-bracket {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-corner-tl {
+  top: 14px;
+  left: 14px;
+  border-top: 2px solid var(--acc-coral);
+  border-left: 2px solid var(--acc-coral);
+}
+
+.hero-corner-tr {
+  top: 14px;
+  right: 14px;
+  border-top: 2px solid var(--acc-cobalt);
+  border-right: 2px solid var(--acc-cobalt);
+}
+
+.hero-corner-bl {
+  bottom: 14px;
+  left: 14px;
+  border-bottom: 2px solid var(--acc-mint);
+  border-left: 2px solid var(--acc-mint);
+}
+
+.hero-corner-br {
+  bottom: 14px;
+  right: 14px;
+  border-bottom: 2px solid var(--acc-amber);
+  border-right: 2px solid var(--acc-amber);
+}
+
+.works-accent-rule {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.6fr 0.4fr;
+  height: 3px;
+  gap: 6px;
+  margin-bottom: 16px;
+  transform-origin: left center;
+}
+
+.side-panel-box {
+  position: relative;
+}
+
+.panel-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+
+.panel-shutter-tag {
+  background-color: var(--bg-pure);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.detail-headline-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.detail-title-wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: left center;
 }
 
 @media (max-width: 390px) {

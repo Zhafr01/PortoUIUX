@@ -319,8 +319,8 @@ export function PageTransitionWipe({ phase }) {
           initial={{ x: '-100%' }}
           animate={
             phase === 'covering'
-              ? { x: '0%', transition: { duration: 0.4, ease: [0.645, 0.045, 0.355, 1] } }
-              : { x: '100%', transition: { duration: 0.45, ease: [0.645, 0.045, 0.355, 1] } }
+              ? { x: '0%', transition: { duration: 0.48, ease: [0.645, 0.045, 0.355, 1] } }
+              : { x: '100%', transition: { duration: 0.62, ease: [0.645, 0.045, 0.355, 1] } }
           }
           exit={{ x: '100%' }}
         >

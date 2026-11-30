@@ -3,36 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react';
 import { ScaledPreviewFrame } from './ScaledPreviewFrame';
 
-// Stagger cascade (starts cleanly as #092 wipe uncovers)
-const CASCADE = {
-  hidden: {},
-  show: { transition: { delayChildren: 0.24, staggerChildren: 0.09 } },
-};
-
-// Clip-path scan: sweeps left-to-right like a scanner
-const SCAN_IN = {
-  hidden: { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-  show: {
-    opacity: 1,
-    clipPath: 'inset(0 0% 0 0)',
-    transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-// Slide up: individual blocks
-const SLIDE_UP = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] } },
-};
-
-// Scale in: metric cards
-const SCALE_IN = {
-  hidden: { opacity: 0, scale: 0.88, y: 16 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } },
-};
-
 // Opened via #092 Page Transition left-to-right wipe
-export function DetailView({ site, onBack }) {
+export function DetailView({ site, onBack, ready = true }) {
   const [vp, setVp] = useState('desktop');
 
   if (!site) return null;
@@ -40,11 +12,11 @@ export function DetailView({ site, onBack }) {
   return (
     <main className="detail-main">
       <div className="container container-wide">
-        {/* Top nav: slides down */}
+        {/* Top bar slides slowly down from top */}
         <motion.div
-          initial={{ opacity: 0, y: -24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+          initial={{ opacity: 0, y: -48 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -48 }}
+          transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
           style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}
         >
           <button type="button" className="btn btn-outline" onClick={onBack}>
@@ -61,11 +33,21 @@ export function DetailView({ site, onBack }) {
           </a>
         </motion.div>
 
-        {/* Stagger body */}
-        <motion.div variants={CASCADE} initial="hidden" animate="show">
-
-          {/* Title block: clip scan from left */}
-          <motion.div variants={SCAN_IN} style={{ marginBottom: 24 }}>
+        {/* Accent Banner Block Sweep across Case Study Headline */}
+        <div className="detail-headline-wrap" style={{ marginBottom: 24 }}>
+          <motion.div
+            className="detail-title-wipe"
+            style={{ backgroundColor: site.accent }}
+            aria-hidden="true"
+            initial={{ x: '-106%' }}
+            animate={ready ? { x: ['-106%', '0%', '106%'] } : { x: '-106%' }}
+            transition={{ duration: 0.96, times: [0, 0.44, 1], ease: [0.65, 0, 0.35, 1], delay: 0.12 }}
+          />
+          <motion.div
+            initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
+            animate={ready ? { opacity: 1, clipPath: 'inset(0 0% 0 0)' } : { opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: 0.38 }}
+          >
             <span className="section-kicker" style={{ color: site.accent }}>
               STUDI KASUS WEB {site.index} · {site.category}
             </span>
@@ -74,66 +56,77 @@ export function DetailView({ site, onBack }) {
             </h1>
             <p className="hero-desc">{site.summary}</p>
           </motion.div>
+        </div>
 
-          {/* Metrics: each card scales in */}
-          <motion.div className="metrics-grid" variants={CASCADE} style={{ marginBottom: 28 }}>
-            {site.metrics.map((m) => (
-              <motion.div
-                className="spotlight-card"
-                key={m.label}
-                style={{ minHeight: 110 }}
-                variants={SCALE_IN}
-              >
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>
-                  {m.label}
-                </span>
-                <strong style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: site.accent, display: 'block', marginTop: 8 }}>
-                  {m.value}
-                </strong>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Highlights card: slides up */}
-          <motion.div className="detail-highlights-card" variants={SLIDE_UP}>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 12 }}>
-              Poin Utama Perancangan UI/UX
-            </h2>
-            <ul style={{ paddingLeft: 20, display: 'grid', gap: 8, color: 'var(--text-muted)' }}>
-              {site.highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Live preview: fades up last */}
-          <motion.div className="live-preview-shell" variants={SLIDE_UP}>
-            <div className="preview-toolbar">
-              <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-                LIVE PREVIEW · {site.url}
+        {/* Metrics: Deliberate Sequential 1-2-3 3D Flip-Up Cards */}
+        <div className="metrics-grid" style={{ marginBottom: 28 }}>
+          {site.metrics.map((m, idx) => (
+            <motion.div
+              className="spotlight-card"
+              key={m.label}
+              style={{ minHeight: 110, transformPerspective: 900 }}
+              initial={{ opacity: 0, y: 56, rotateX: 46, scale: 0.8 }}
+              animate={ready ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : { opacity: 0, y: 56, rotateX: 46, scale: 0.8 }}
+              transition={{ duration: 0.76, ease: [0.22, 1, 0.36, 1], delay: 0.44 + idx * 0.18 }}
+            >
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>
+                {m.label}
+              </span>
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: site.accent, display: 'block', marginTop: 8 }}>
+                {m.value}
               </strong>
-              <div className="viewport-controls">
-                <button type="button" className={`vp-btn ${vp === 'desktop' ? 'is-active' : ''}`} onClick={() => setVp('desktop')}>
-                  <Monitor size={13} /> Desktop 1280px
-                </button>
-                <button type="button" className={`vp-btn ${vp === 'tablet' ? 'is-active' : ''}`} onClick={() => setVp('tablet')}>
-                  <Tablet size={13} /> Tablet
-                </button>
-                <button type="button" className={`vp-btn ${vp === 'mobile' ? 'is-active' : ''}`} onClick={() => setVp('mobile')}>
-                  <Smartphone size={13} /> Mobile
-                </button>
-              </div>
-            </div>
-            <div className="iframe-stage">
-              <ScaledPreviewFrame
-                src={site.url}
-                title={`Detail Preview ${site.title}`}
-                viewport={vp}
-                height={580}
-              />
-            </div>
-          </motion.div>
+            </motion.div>
+          ))}
+        </div>
 
+        {/* Highlights card slides in from left */}
+        <motion.div
+          className="detail-highlights-card"
+          initial={{ opacity: 0, x: -72 }}
+          animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -72 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.85 }}
+        >
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 12 }}>
+            Poin Utama Perancangan UI/UX
+          </h2>
+          <ul style={{ paddingLeft: 20, display: 'grid', gap: 8, color: 'var(--text-muted)' }}>
+            {site.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </motion.div>
+
+        {/* Live preview stage unfolds downward slowly like a shutter */}
+        <motion.div
+          className="live-preview-shell"
+          initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+          animate={ready ? { opacity: 1, clipPath: 'inset(0 0 0% 0)' } : { opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+          transition={{ duration: 0.94, ease: [0.22, 1, 0.36, 1], delay: 1.02 }}
+        >
+          <div className="preview-toolbar">
+            <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+              LIVE PREVIEW · {site.url}
+            </strong>
+            <div className="viewport-controls">
+              <button type="button" className={`vp-btn ${vp === 'desktop' ? 'is-active' : ''}`} onClick={() => setVp('desktop')}>
+                <Monitor size={13} /> Desktop 1280px
+              </button>
+              <button type="button" className={`vp-btn ${vp === 'tablet' ? 'is-active' : ''}`} onClick={() => setVp('tablet')}>
+                <Tablet size={13} /> Tablet
+              </button>
+              <button type="button" className={`vp-btn ${vp === 'mobile' ? 'is-active' : ''}`} onClick={() => setVp('mobile')}>
+                <Smartphone size={13} /> Mobile
+              </button>
+            </div>
+          </div>
+          <div className="iframe-stage">
+            <ScaledPreviewFrame
+              src={site.url}
+              title={`Detail Preview ${site.title}`}
+              viewport={vp}
+              height={580}
+            />
+          </div>
         </motion.div>
       </div>
     </main>
