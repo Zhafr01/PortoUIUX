@@ -83,23 +83,26 @@ export function LoadingScreen({ onRevealStart, onDone }) {
     window.addEventListener('keydown', onKeyDown);
 
     const countCtrl = animate(0, 100, {
-      duration: 1.38,
+      duration: 1.55,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => setCounter(Math.round(latest)),
     });
 
-    const tEmblem = window.setTimeout(() => setStage('emblem'), 1620);
+    const tEmblem = window.setTimeout(() => setStage('emblem'), 1820);
     const tOpen = window.setTimeout(() => {
       setStage('open');
+    }, 2880);
+    const tReveal = window.setTimeout(() => {
       triggerReveal();
-    }, 2480);
-    const tDone = window.setTimeout(() => finishNow(), 3260);
+    }, 3220);
+    const tDone = window.setTimeout(() => finishNow(), 3850);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       countCtrl.stop();
       clearTimeout(tEmblem);
       clearTimeout(tOpen);
+      clearTimeout(tReveal);
       clearTimeout(tDone);
     };
   }, []);

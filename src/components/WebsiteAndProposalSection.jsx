@@ -21,8 +21,8 @@ const LAYOUT_MODES = [
 function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
   const term = useTerminalRender({
     ready,
-    delay: 140 + idx * 140,
-    duration: 740,
+    delay: 320 + idx * 260,
+    duration: 1120,
   });
 
   return (
@@ -144,15 +144,15 @@ export function WebsiteAndProposalSection({
 
   const webPanelTerm = useTerminalRender({
     ready,
-    delay: switchCount > 0 ? 0 : 420,
-    duration: switchCount > 0 ? 520 : 900,
+    delay: switchCount > 0 ? 0 : 820,
+    duration: switchCount > 0 ? 780 : 1420,
     triggerKey: `${activeSite?.id}-${layoutMode}-${switchCount}`,
   });
 
   const docPanelTerm = useTerminalRender({
     ready,
-    delay: switchCount > 0 ? 90 : 580,
-    duration: switchCount > 0 ? 520 : 900,
+    delay: switchCount > 0 ? 180 : 1100,
+    duration: switchCount > 0 ? 820 : 1420,
     triggerKey: `${activeDoc?.id}-${layoutMode}-${switchCount}`,
   });
 
@@ -188,8 +188,8 @@ export function WebsiteAndProposalSection({
         {/* Top Header wrapped in compact Terminal Box */}
         <TerminalRenderBox
           ready={ready}
-          delay={20}
-          duration={620}
+          delay={60}
+          duration={920}
           compact
           accent="#2F6BEB"
           label="works::toolbar"

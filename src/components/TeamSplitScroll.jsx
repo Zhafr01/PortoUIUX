@@ -9,8 +9,8 @@ function MemberPhotoPanel({ member, index, s, ready }) {
   const y = useTransform(s, (val) => `${(index - val) * 100}%`);
   const term = useTerminalRender({
     ready: index === 0 ? ready : true,
-    delay: index === 0 ? 180 : 0,
-    duration: index === 0 ? 840 : 0,
+    delay: index === 0 ? 360 : 0,
+    duration: index === 0 ? 1280 : 0,
   });
   const showOverlay = index === 0 && !term.isDone;
 
@@ -92,8 +92,8 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
   const cardRef = useRef(null);
   const term = useTerminalRender({
     ready: index === 0 ? ready : true,
-    delay: index === 0 ? 340 : 0,
-    duration: index === 0 ? 900 : 0,
+    delay: index === 0 ? 640 : 0,
+    duration: index === 0 ? 1360 : 0,
   });
   const showOverlay = index === 0 && !term.isDone;
 
@@ -237,8 +237,8 @@ export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
         <div className="team-sticky-topbar">
           <TerminalRenderBox
             ready={ready}
-            delay={40}
-            duration={640}
+            delay={60}
+            duration={920}
             compact
             accent="#FF5A2C"
             label="team::sticky-topbar"

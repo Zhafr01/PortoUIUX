@@ -7,8 +7,8 @@ import { TerminalCurtain, TerminalRenderBox, useTerminalRender } from './Termina
 function DetailMetricCard({ metric, index, accent, ready }) {
   const term = useTerminalRender({
     ready,
-    delay: 320 + index * 140,
-    duration: 720,
+    delay: 540 + index * 220,
+    duration: 1050,
   });
 
   return (
@@ -41,8 +41,8 @@ function DetailMetricCard({ metric, index, accent, ready }) {
 // Opened via #092 Page Transition left-to-right wipe
 export function DetailView({ site, onBack, ready = true }) {
   const [vp, setVp] = useState('desktop');
-  const highlightsTerm = useTerminalRender({ ready, delay: 720, duration: 800 });
-  const previewTerm = useTerminalRender({ ready, delay: 880, duration: 920 });
+  const highlightsTerm = useTerminalRender({ ready, delay: 1160, duration: 1180 });
+  const previewTerm = useTerminalRender({ ready, delay: 1420, duration: 1360 });
 
   if (!site) return null;
 
@@ -51,8 +51,8 @@ export function DetailView({ site, onBack, ready = true }) {
       <div className="container container-wide">
         <TerminalRenderBox
           ready={ready}
-          delay={40}
-          duration={580}
+          delay={60}
+          duration={860}
           compact
           accent="#2F6BEB"
           label="detail::nav"
@@ -77,8 +77,8 @@ export function DetailView({ site, onBack, ready = true }) {
 
         <TerminalRenderBox
           ready={ready}
-          delay={160}
-          duration={760}
+          delay={280}
+          duration={1140}
           accent={site.accent}
           label={`case-study::web-${site.index}`}
           logs={[

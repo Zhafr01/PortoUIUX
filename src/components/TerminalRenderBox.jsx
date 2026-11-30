@@ -58,7 +58,7 @@ export function useTerminalRender({ ready = true, delay = 0, duration = 680, tri
 
       tDone = window.setTimeout(() => {
         setPhase('done');
-      }, duration + 110);
+      }, duration + 250);
     }, Math.max(0, delay));
 
     return () => {
@@ -99,7 +99,7 @@ export function TerminalCurtain({
       exit={{
         clipPath: 'inset(0 0 100% 0)',
         opacity: 0,
-        transition: { duration: 0.28, ease: [0.76, 0, 0.24, 1] },
+        transition: { duration: 0.38, ease: [0.76, 0, 0.24, 1] },
       }}
     >
       {compact ? (

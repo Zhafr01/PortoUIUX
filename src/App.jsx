@@ -51,12 +51,12 @@ export default function App() {
 
       window.setTimeout(() => {
         setPageReady(true);
-      }, 210);
+      }, 360);
 
       window.setTimeout(() => {
         setWipePhase('idle');
         wipeLockRef.current = false;
-      }, 620);
+      }, 640);
     }, 500);
   }
 

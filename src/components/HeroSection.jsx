@@ -32,8 +32,8 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 1: Metadata Badges */}
           <TerminalRenderBox
             ready={ready}
-            delay={40}
-            duration={640}
+            delay={80}
+            duration={920}
             compact
             accent="#2EDBA8"
             label="sys::metadata"
@@ -56,8 +56,8 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 2: TextScramble Module */}
           <TerminalRenderBox
             ready={ready}
-            delay={180}
-            duration={700}
+            delay={340}
+            duration={1050}
             compact
             accent="#2F6BEB"
             label="ui::scramble"
@@ -69,8 +69,8 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 3: Main Editorial Headline */}
           <TerminalRenderBox
             ready={ready}
-            delay={340}
-            duration={840}
+            delay={620}
+            duration={1350}
             accent="#FF5A2C"
             label="hero::display-title"
             logs={[
@@ -107,8 +107,8 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 4: Tagline & CTAs */}
           <TerminalRenderBox
             ready={ready}
-            delay={540}
-            duration={760}
+            delay={960}
+            duration={1180}
             accent="#FFC83D"
             label="hero::summary+actions"
             logs={[
@@ -148,8 +148,8 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
       {/* Terminal Box 5: #094 3D Marquee Gate */}
       <TerminalRenderBox
         ready={ready}
-        delay={720}
-        duration={820}
+        delay={1280}
+        duration={1220}
         compact
         accent="#FF5A2C"
         label="stage::marquee-3d"
