@@ -6,14 +6,12 @@ import { HeroSection } from './components/HeroSection';
 import { WebsiteAndProposalSection } from './components/WebsiteAndProposalSection';
 import { TeamSplitScroll } from './components/TeamSplitScroll';
 import { DetailView } from './components/DetailView';
-import { ConfigModal } from './components/ConfigModal';
 import { LoadingScreen } from './components/LoadingScreen';
 
 export default function App() {
-  const [portfolio, setPortfolio] = useState(() => loadPortfolioData());
+  const [portfolio] = useState(() => loadPortfolioData());
   const [view, setView] = useState('home'); // 'home' | 'works' | 'team' | 'web-01' | 'web-02'
   const [wipePhase, setWipePhase] = useState('idle'); // 'idle' | 'covering' | 'uncovering'
-  const [configOpen, setConfigOpen] = useState(false);
   const [loaderMounted, setLoaderMounted] = useState(true);
   const [pageReady, setPageReady] = useState(false);
   const [visitKey, setVisitKey] = useState(0);
@@ -80,7 +78,6 @@ export default function App() {
       <HideOnScrollHeader
         activeView={view}
         onNavigate={(nextView) => runPageTransition(nextView)}
-        onOpenConfig={() => setConfigOpen(true)}
       />
 
       {view === 'home' && (
@@ -113,7 +110,6 @@ export default function App() {
             key={`team-${visitKey}`}
             members={portfolio.members}
             ready={pageReady}
-            onOpenConfig={() => setConfigOpen(true)}
           />
         </main>
       )}
@@ -126,13 +122,6 @@ export default function App() {
           onBack={() => runPageTransition('works')}
         />
       )}
-
-      <ConfigModal
-        open={configOpen}
-        portfolio={portfolio}
-        onClose={() => setConfigOpen(false)}
-        onSave={() => setPortfolio(loadPortfolioData())}
-      />
     </MotionConfig>
   );
 }

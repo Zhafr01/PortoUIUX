@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUp, Camera, Edit3 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Camera } from 'lucide-react';
 import { TerminalCurtain, TerminalRenderBox, useTerminalRender } from './TerminalRenderBox';
 
 // Motion Prompt #244 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#244
@@ -69,7 +69,7 @@ function MemberPhotoPanel({ member, index, s, ready }) {
                   </text>
                 </svg>
                 <span className="avatar-hint">
-                  <Camera size={13} /> Belum ada foto. Klik &quot;Edit Tim&quot;
+                  <Camera size={13} /> Foto belum tersedia
                 </span>
               </div>
             )}
@@ -96,7 +96,7 @@ function MemberPhotoPanel({ member, index, s, ready }) {
   );
 }
 
-function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
+function MemberInfoPanel({ member, index, s, ready }) {
   const y = useTransform(s, (val) => `${(val - index) * 100}%`);
   const cardRef = useRef(null);
   const term = useTerminalRender({
@@ -162,18 +162,6 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
             <p style={{ color: 'var(--text-muted)', fontSize: 15, maxWidth: '42ch', lineHeight: 1.65 }}>
               {member.focus}
             </p>
-
-            <div style={{ marginTop: 'auto', paddingTop: 12 }}>
-              <motion.button
-                type="button"
-                className="btn btn-outline btn-sm"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onOpenConfig}
-              >
-                <Edit3 size={13} /> Edit Nama, NIM &amp; Foto
-              </motion.button>
-            </div>
           </div>
         </div>
 
@@ -198,7 +186,7 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
   );
 }
 
-export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
+export function TeamSplitScroll({ members, ready = true }) {
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dir, setDir] = useState(0);
@@ -267,7 +255,7 @@ export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
                   KELOMPOK 6 · #244 STICKY SPLIT-SCROLL
                 </span>
                 <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>
-                  4 Orang Anggota Tim (Foto · Nama · NIM)
+                  4 Orang Anggota Tim
                 </h1>
               </div>
 
@@ -326,7 +314,6 @@ export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
                 index={i}
                 s={s}
                 ready={ready}
-                onOpenConfig={onOpenConfig}
               />
             ))}
           </div>

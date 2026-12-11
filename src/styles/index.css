@@ -201,13 +201,13 @@ button {
 }
 
 .header-actions {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 10px;
 }
 
 .header-actions .btn.mobile-menu-btn {
-  display: none;
+  display: inline-flex;
   padding: 7px 10px;
 }
 
@@ -1274,8 +1274,7 @@ button {
 
 .member-info-card {
   width: min(480px, 100%);
-  min-height: 360px;
-  padding: 32px;
+  padding: 34px 32px;
 }
 
 .member-nim-badge {
@@ -1471,13 +1470,12 @@ button {
 
 @media (max-width: 840px) {
 
-  .header-nav,
-  .header-config-btn {
+  .header-nav {
     display: none;
   }
 
-  .header-actions .btn.mobile-menu-btn {
-    display: inline-flex;
+  .header-actions {
+    display: flex;
   }
 
   .spotlight-content.pair-card-inner {

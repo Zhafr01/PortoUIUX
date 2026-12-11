@@ -3,8 +3,6 @@
  * Format: 2 UI Websites (Industri & Pendidikan) + 2 Proposals (Google Drive) + 4 Anggota Tim
  */
 
-export const STORAGE_KEY = 'kelompok6_uiux_team_v5';
-
 export const DEFAULT_PORTFOLIO = {
   course: 'Mata Kuliah UI/UX',
   group: 'The Sixth (Kelompok 6)',
@@ -232,29 +230,8 @@ export function parseDriveUrl(rawUrl, fallbackLocalUrl = '') {
 }
 
 /**
- * Loads portfolio data. Website UI & Google Drive Proposal links are fixed to
- * DEFAULT_PORTFOLIO; only team member overrides (name, nim, role, photoUrl)
- * are persisted in localStorage.
+ * Returns fixed read-only portfolio data for Kelompok 6.
  */
 export function loadPortfolioData() {
-  const data = structuredClone(DEFAULT_PORTFOLIO);
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return data;
-    const saved = JSON.parse(raw);
-
-    if (Array.isArray(saved.members)) {
-      data.members.forEach((m, idx) => {
-        const ov = saved.members[idx];
-        if (!ov) return;
-        if (ov.name?.trim()) m.name = ov.name.trim();
-        if (ov.nim?.trim()) m.nim = ov.nim.trim();
-        if (ov.role?.trim()) m.role = ov.role.trim();
-        if (typeof ov.photoUrl === 'string') m.photoUrl = ov.photoUrl.trim();
-      });
-    }
-  } catch {
-    // Ignore storage corruption
-  }
-  return data;
+  return structuredClone(DEFAULT_PORTFOLIO);
 }

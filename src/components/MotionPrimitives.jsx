@@ -166,7 +166,7 @@ export function TextScramble({ words = ['KELOMPOK 06', 'SIXTH SENSES'] }) {
 }
 
 // Motion Prompt #149 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#149
-export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
+export function HideOnScrollHeader({ onNavigate, activeView }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -243,17 +243,6 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
         <div className="header-actions">
           <button
             type="button"
-            className="btn btn-outline btn-sm header-config-btn"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenConfig();
-            }}
-          >
-            Edit Tim
-          </button>
-
-          <button
-            type="button"
             className="btn btn-outline btn-sm mobile-menu-btn"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
@@ -285,17 +274,6 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
                   {item.label}
                 </button>
               ))}
-              <button
-                type="button"
-                className="btn btn-primary"
-                style={{ width: '100%', marginTop: 4 }}
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenConfig();
-                }}
-              >
-                Edit Anggota Tim
-              </button>
             </div>
           </motion.div>
         )}
