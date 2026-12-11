@@ -43,6 +43,7 @@ export function ConfigModal({ open, portfolio, onClose, onSave }) {
 
   function handleReset() {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('kelompok6_uiux_team_v4');
     localStorage.removeItem('kelompok6_uiux_portfolio_links_v3');
     setMembersDraft(DEFAULT_PORTFOLIO.members.map((m) => ({ ...m })));
     onSave();

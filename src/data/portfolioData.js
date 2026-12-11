@@ -3,7 +3,7 @@
  * Format: 2 UI Websites (Industri & Pendidikan) + 2 Proposals (Google Drive) + 4 Anggota Tim
  */
 
-export const STORAGE_KEY = 'kelompok6_uiux_team_v4';
+export const STORAGE_KEY = 'kelompok6_uiux_team_v5';
 
 export const DEFAULT_PORTFOLIO = {
   course: 'Mata Kuliah UI/UX',
@@ -13,38 +13,42 @@ export const DEFAULT_PORTFOLIO = {
   members: [
     {
       code: '01',
-      name: 'Anggota 01',
-      nim: '2401010001',
+      name: 'Muhammad Zhafier Ardine Yudhistira',
+      nim: '240533608306',
       role: 'Lead UI & Design System',
       focus: 'Merancang sistem komponen modular, skala tipografi editorial, dan token warna solid tanpa gradien.',
-      photoUrl: '',
+      photoUrl: './team/member-01.jpg',
+      photoPosition: '50% 8%',
       accent: '#E07A5F'
     },
     {
       code: '02',
-      name: 'Anggota 02',
-      nim: '2401010002',
+      name: 'Syarifatus Sholihah',
+      nim: '240533602750',
       role: 'UX Researcher',
       focus: 'Memimpin wawancara pengguna, penyusunan User Persona, Empathy Map, serta Information Architecture.',
-      photoUrl: '',
+      photoUrl: './team/member-02.jpg',
+      photoPosition: '50% 22%',
       accent: '#6B94E8'
     },
     {
       code: '03',
-      name: 'Anggota 03',
-      nim: '2401010003',
+      name: 'Ratu Amelia',
+      nim: '240533601379',
       role: 'Interaction Designer',
       focus: 'Mengembangkan alur prototipe interaktif, micro-interactions, dan sinkronisasi transisi halaman.',
-      photoUrl: '',
+      photoUrl: './team/member-03.jpg',
+      photoPosition: '48% 58%',
       accent: '#52C4A0'
     },
     {
       code: '04',
-      name: 'Anggota 04',
-      nim: '2401010004',
+      name: 'Noval Nur Fadhilah',
+      nim: '240533603476',
       role: 'Usability & Frontend',
       focus: 'Melakukan Usability Testing (SUS), validasi kontras aksesibilitas, dan integrasi live web preview.',
-      photoUrl: '',
+      photoUrl: './team/member-04.jpg',
+      photoPosition: '50% 56%',
       accent: '#E5B95C'
     }
   ],
@@ -235,9 +239,7 @@ export function parseDriveUrl(rawUrl, fallbackLocalUrl = '') {
 export function loadPortfolioData() {
   const data = structuredClone(DEFAULT_PORTFOLIO);
   try {
-    const raw =
-      localStorage.getItem(STORAGE_KEY) ||
-      localStorage.getItem('kelompok6_uiux_portfolio_links_v3');
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return data;
     const saved = JSON.parse(raw);
 

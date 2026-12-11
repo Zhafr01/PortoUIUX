@@ -39,7 +39,12 @@ function MemberPhotoPanel({ member, index, s, ready }) {
 
           <div className="photo-box">
             {member.photoUrl ? (
-              <img src={member.photoUrl} alt={member.name} className="member-photo-img" />
+              <img
+                src={member.photoUrl}
+                alt={member.name}
+                className="member-photo-img"
+                style={{ objectPosition: member.photoPosition || 'center 20%' }}
+              />
             ) : (
               <div className="member-avatar-placeholder" aria-label={`Placeholder foto ${member.name}`}>
                 <svg viewBox="0 0 240 260" width="190" height="206" aria-hidden="true">
