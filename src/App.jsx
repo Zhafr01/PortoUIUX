@@ -72,7 +72,7 @@ export default function App() {
         />
       )}
 
-      <motion.div className="scroll-progress-bar" style={{ scaleX }} />
+      {view !== 'home' && <motion.div className="scroll-progress-bar" style={{ scaleX }} />}
       <PageTransitionWipe phase={wipePhase} />
 
       <HideOnScrollHeader
