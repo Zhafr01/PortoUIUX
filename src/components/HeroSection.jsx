@@ -4,6 +4,7 @@ import { ArrowRight, Users } from 'lucide-react';
 import { mountCaustics } from '../lib/caustics';
 import { TextScramble } from './MotionPrimitives';
 import { SixthSensesKineticDock } from './SixthSensesKineticDock';
+import { HeroAmbientElements } from './HeroAmbientElements';
 import { TerminalRenderBox } from './TerminalRenderBox';
 
 const HERO_WORDS = [
@@ -34,11 +35,8 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
     <section className="hero-page">
       <canvas ref={canvasRef} className="caustics-canvas" aria-hidden="true" />
 
-      {/* Subtle Blueprint Corner Telemetry (echoes intro aesthetic, frames tall screens cleanly) */}
-      <div className="hero-hud-corners" aria-hidden="true">
-        <span className="hero-hud-tag hero-hud-tl">06 // SIXTH SENSES</span>
-        <span className="hero-hud-tag hero-hud-tr">UI/UX STUDIO · 2026</span>
-      </div>
+      {/* Ambient Kinetic Framing Elements (Vernier Ruler, 6-Sensor Radar, Live Grid Matrix) */}
+      <HeroAmbientElements />
 
       <div className="container container-wide hero-center-stage">
         <div className="hero-center-content">
