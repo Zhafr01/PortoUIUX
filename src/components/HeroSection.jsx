@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Users } from 'lucide-react';
 import { mountCaustics } from '../lib/caustics';
 import { TextScramble } from './MotionPrimitives';
-import { MarqueeBand } from './MarqueeBand';
+import { SixthSensesKineticDock } from './SixthSensesKineticDock';
 import { TerminalRenderBox } from './TerminalRenderBox';
 
 const HERO_WORDS = [
@@ -147,18 +147,20 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
         </div>
       </div>
 
-      {/* Terminal Box 5: #094 3D Marquee Gate */}
+      {/* Terminal Box 5: Interactive 3D Kinetic Showcase Deck */}
       <TerminalRenderBox
         ready={ready}
-        delay={260}
-        duration={380}
-        compact
+        delay={250}
+        duration={390}
         accent="#E07A5F"
-        label="stage::marquee-3d"
-        logs={['mounting 3D kinetic ribbon [INDUSTRI · PENDIDIKAN]...']}
+        label="stage::kinetic-orbit-3d"
+        logs={[
+          'calibrating 3D orbital perspective deck [4 nodes]...',
+          'mounting live IoT, EkonLab, Drive & Team previews [OK]'
+        ]}
         className="hero-marquee-wrap"
       >
-        <MarqueeBand />
+        <SixthSensesKineticDock members={portfolio.members} onNavigate={onNavigate} />
       </TerminalRenderBox>
     </section>
   );

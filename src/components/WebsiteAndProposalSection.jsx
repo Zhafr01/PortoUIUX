@@ -53,40 +53,40 @@ function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
         </div>
 
         <div className="spotlight-content pair-card-inner">
-          <div style={{ minWidth: 0 }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: site.accent, fontWeight: 700 }}>
+          <div className="pair-card-copy">
+            <span className="pair-card-eyebrow" style={{ color: site.accent }}>
               {isSelected && <span className="pair-active-dot" style={{ backgroundColor: site.accent }} />}
               UI {site.index} + PROPOSAL {site.index} {isSelected ? '· AKTIF' : ''}
             </span>
-            <strong style={{ fontFamily: 'var(--font-display)', fontSize: 17, display: 'block', marginTop: 2, color: 'var(--text-main)' }}>
+            <strong className="pair-card-title">
               {site.title}
             </strong>
-            <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
+            <span className="pair-card-sub">
               {doc?.title}
             </span>
           </div>
 
-          {/* Compact #155 Swap Pill (UI Akhir ↔ Proposal on hover) */}
+          {/* Prominent #155 Swap Card (UI Akhir ↔ Proposal on hover) */}
           <div className="pair-swap-box">
             <div className="swap-stage swap-stage-mini">
-              <div className="swap-layer swap-layer-front" style={{ padding: '8px 10px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: site.accent, fontWeight: 700 }}>
+              <div className="swap-layer swap-layer-front" style={{ padding: '10px 13px' }}>
+                <span className="swap-mini-badge" style={{ color: site.accent }}>
                   {site.previewFront.badge}
                 </span>
-                <span style={{ fontSize: 11, color: 'var(--text-main)', fontWeight: 600 }}>
+                <span className="swap-mini-headline">
                   {site.previewFront.headline}
                 </span>
               </div>
-              <div className="swap-layer swap-layer-back" style={{ padding: '8px 10px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--acc-mint)', fontWeight: 700 }}>
+              <div className="swap-layer swap-layer-back" style={{ padding: '10px 13px' }}>
+                <span className="swap-mini-badge" style={{ color: 'var(--acc-mint)' }}>
                   {site.previewAlt.badge}
                 </span>
-                <span style={{ fontSize: 11, color: 'var(--text-main)', fontWeight: 600 }}>
+                <span className="swap-mini-headline">
                   {site.previewAlt.headline}
                 </span>
               </div>
             </div>
-            <div className="swap-dots" aria-hidden="true" style={{ marginTop: 5 }}>
+            <div className="swap-dots" aria-hidden="true" style={{ marginTop: 6 }}>
               <span className="swap-dot swap-dot-front" />
               <span className="swap-dot swap-dot-back" />
             </div>
@@ -215,7 +215,7 @@ export function WebsiteAndProposalSection({
         >
           <div className="works-top-header" style={{ marginBottom: 0 }}>
             <div>
-              <h1 className="section-title" style={{ fontSize: 'clamp(21px, 2.5vw, 29px)' }}>
+              <h1 className="section-title" style={{ fontSize: 'clamp(24px, 2.8vw, 33px)' }}>
                 2 UI Website &amp; 2 Proposal
               </h1>
             </div>
