@@ -1,10 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUp, Camera } from 'lucide-react';
 import { TerminalCurtain, TerminalRenderBox, useTerminalRender } from './TerminalRenderBox';
 
 // Motion Prompt #244 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#244
-// Page 3: Sticky Split-Scroll + Snappy Per-Element Terminal Renderer on entry
+// Desktop (> 840px): Sticky opposite-direction Split-Scroll
+// Mobile (<= 840px): Full uncut vertical cards with split-direction reveal animations (zero clipping)
+
 function MemberPhotoPanel({ member, index, s, ready }) {
   const y = useTransform(s, (val) => `${(index - val) * 100}%`);
   const term = useTerminalRender({
@@ -186,7 +188,101 @@ function MemberInfoPanel({ member, index, s, ready }) {
   );
 }
 
-export function TeamSplitScroll({ members, ready = true }) {
+function MobileMemberCard({ member, index, total, ready }) {
+  const term = useTerminalRender({
+    ready: index === 0 ? ready : true,
+    delay: index === 0 ? 100 : 0,
+    duration: index === 0 ? 380 : 0,
+  });
+  const showOverlay = index === 0 && !term.isDone;
+
+  return (
+    <motion.article
+      id={`mobile-member-${member.code}`}
+      className="team-mobile-card"
+      style={{ '--card-accent': member.accent }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div style={{ opacity: showOverlay ? 0 : 1, transition: 'opacity 0.2s ease' }}>
+        <motion.div
+          className="team-mobile-photo-frame"
+          style={{ borderColor: member.accent }}
+          initial={{ opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="photo-frame-top">
+            <span style={{ color: member.accent }}>ANGGOTA {member.code}</span>
+            <span>KELOMPOK 06 · UI/UX</span>
+          </div>
+
+          <div className="team-mobile-photo-box">
+            {member.photoUrl ? (
+              <img
+                src={member.photoUrl}
+                alt={member.name}
+                className="member-photo-img"
+                style={{ objectPosition: member.photoPosition || 'center 20%' }}
+              />
+            ) : (
+              <div className="member-avatar-placeholder" aria-label={`Placeholder foto ${member.name}`}>
+                <Camera size={28} color={member.accent} />
+                <span className="avatar-hint">Foto belum tersedia</span>
+              </div>
+            )}
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="team-mobile-info"
+          initial={{ opacity: 0, x: 12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.38, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="team-mobile-badges">
+            <span className="role-pill" style={{ color: member.accent, borderColor: member.accent }}>
+              MEMBER {member.code} / {String(total).padStart(2, '0')}
+            </span>
+            <span className="member-nim-badge" style={{ backgroundColor: member.accent, color: '#111318' }}>
+              NIM · {member.nim}
+            </span>
+          </div>
+
+          <h2 className="member-name-display">{member.name}</h2>
+
+          <strong style={{ fontSize: 15, color: member.accent }}>{member.role}</strong>
+
+          <p style={{ color: 'var(--text-muted)', fontSize: 14.5, lineHeight: 1.65 }}>
+            {member.focus}
+          </p>
+        </motion.div>
+      </div>
+
+      <AnimatePresence>
+        {showOverlay && (
+          <TerminalCurtain
+            key={`mobile-curtain-${member.code}`}
+            phase={term.phase}
+            pct={term.pct}
+            accent={member.accent}
+            label={`member-${member.code}::profile`}
+            logs={[
+              `resolving ${member.name}...`,
+              `hydrating NIM · ${member.nim} [OK]`
+            ]}
+          />
+        )}
+      </AnimatePresence>
+    </motion.article>
+  );
+}
+
+function DesktopTeamSplitScroll({ members, ready }) {
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dir, setDir] = useState(0);
@@ -260,18 +356,6 @@ export function TeamSplitScroll({ members, ready = true }) {
               </div>
 
               <div className="team-topbar-controls">
-                <div className="team-mobile-dots" aria-label="Pilih Anggota">
-                  {members.map((member, i) => (
-                    <button
-                      key={`top-dot-${member.code}`}
-                      type="button"
-                      className={`ms-dot ${activeIndex === i ? 'is-active' : ''}`}
-                      onClick={() => scrollToMember(i)}
-                      title={`${member.name} (${member.nim})`}
-                    />
-                  ))}
-                </div>
-
                 <span className="team-counter-label">
                   ANGGOTA {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
                 </span>
@@ -342,4 +426,91 @@ export function TeamSplitScroll({ members, ready = true }) {
       </div>
     </section>
   );
+}
+
+function MobileTeamStack({ members, ready }) {
+  const [selectedCode, setSelectedCode] = useState(members[0]?.code || '01');
+
+  function jumpToMember(code) {
+    setSelectedCode(code);
+    const el = document.getElementById(`mobile-member-${code}`);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+  }
+
+  return (
+    <section className="team-mobile-page" aria-label="Anggota Tim Kelompok 6">
+      <div className="container">
+        <TerminalRenderBox
+          ready={ready}
+          delay={0}
+          duration={290}
+          compact
+          accent="#E07A5F"
+          label="team::mobile-header"
+          logs={['mounting 4 member profile cards...']}
+          style={{ marginBottom: 18 }}
+        >
+          <div className="team-mobile-header">
+            <span className="section-kicker" style={{ marginBottom: 4 }}>
+              KELOMPOK 6 · SIXTH SENSES
+            </span>
+            <h1 className="section-title" style={{ fontSize: 24 }}>
+              4 Orang Anggota Tim
+            </h1>
+            <div className="team-mobile-jump-row" role="navigation" aria-label="Lompat ke anggota">
+              {members.map((m) => {
+                const active = selectedCode === m.code;
+                return (
+                  <button
+                    key={`jump-${m.code}`}
+                    type="button"
+                    className={`team-jump-pill ${active ? 'is-active' : ''}`}
+                    style={active ? { borderColor: m.accent, color: m.accent } : undefined}
+                    onClick={() => jumpToMember(m.code)}
+                  >
+                    {m.code} · {m.name.split(' ')[0]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </TerminalRenderBox>
+
+        <div className="team-mobile-list">
+          {members.map((member, i) => (
+            <MobileMemberCard
+              key={`mob-card-${member.code}`}
+              member={member}
+              index={i}
+              total={members.length}
+              ready={ready}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TeamSplitScroll({ members, ready = true }) {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 840px)').matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 840px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  if (isMobile) {
+    return <MobileTeamStack members={members} ready={ready} />;
+  }
+
+  return <DesktopTeamSplitScroll members={members} ready={ready} />;
 }

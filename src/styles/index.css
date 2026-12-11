@@ -395,7 +395,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .caustics-canvas {
@@ -1348,6 +1348,94 @@ button {
   border-radius: 999px;
   display: grid;
   place-items: center;
+}
+
+/* MOBILE TEAM STACK (<= 840px: full uncut portraits & bios, zero clipping) */
+.team-mobile-page {
+  min-height: 100dvh;
+  padding: 82px 0 48px;
+  background-color: var(--bg-black);
+  overflow-x: clip;
+}
+
+.team-mobile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-mobile-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.team-jump-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.team-jump-pill.is-active {
+  background-color: var(--surface-2);
+}
+
+.team-mobile-list {
+  display: grid;
+  gap: 20px;
+}
+
+.team-mobile-card {
+  position: relative;
+  background-color: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.team-mobile-photo-frame {
+  background-color: var(--bg-pure);
+  border: 1.5px solid var(--acc-coral);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.team-mobile-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.25;
+  background-color: var(--bg-black);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.team-mobile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 4px 4px;
+}
+
+.team-mobile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 /* DETAIL VIEW */

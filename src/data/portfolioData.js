@@ -46,7 +46,7 @@ export const DEFAULT_PORTFOLIO = {
       role: 'Usability & Frontend',
       focus: 'Melakukan Usability Testing (SUS), validasi kontras aksesibilitas, dan integrasi live web preview.',
       photoUrl: './team/member-04.jpg',
-      photoPosition: '50% 56%',
+      photoPosition: '50% 36%',
       accent: '#E5B95C'
     }
   ],
