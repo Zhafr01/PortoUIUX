@@ -154,7 +154,7 @@ export const DEFAULT_PORTFOLIO = {
     { id: '#260', name: 'Caustics', placement: 'Beranda Background Vector' },
     { id: '#129', name: 'Text scramble', placement: 'Beranda Dekoder Judul' },
     { id: '#096', name: 'Floating animation', placement: 'Beranda Badge 2 UI · 2 Proposal · 4 Orang' },
-    { id: '#094', name: '3D Orbital Kinetic Deck', placement: 'Beranda Deck 3D Interaktif 4 Modul' },
+    { id: '#094', name: 'Futuristic Info Rail', placement: 'Beranda Rail 4-Node Interaktif & Orbital Halo' },
     { id: '#155', name: 'Image swap on hover', placement: 'Karya Kartu Proyek (UI ↔ Proposal)' },
     { id: '#154', name: 'Spotlight hover', placement: 'Karya, Detail & Tim Kartu Interaktif' },
     { id: '#092', name: 'Page transition', placement: 'Transisi Beranda / Karya / Tim / Detail' },

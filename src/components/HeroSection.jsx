@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Users } from 'lucide-react';
 import { mountCaustics } from '../lib/caustics';
 import { TextScramble } from './MotionPrimitives';
-import { SixthSensesKineticDock } from './SixthSensesKineticDock';
-import { HeroAmbientElements } from './HeroAmbientElements';
+import { FuturisticInfoRail, HeroOrbitalHalo } from './FuturisticInfoRail';
 import { TerminalRenderBox } from './TerminalRenderBox';
 
 const HERO_WORDS = [
@@ -15,14 +14,7 @@ const HERO_WORDS = [
   { text: 'Antarmuka.', accent: false, hoverColor: '#E07A5F', shadow: '#2A3347' }
 ];
 
-const QUICK_STATS = [
-  { code: '02', label: 'UI Website Live', sub: 'Industri & Pendidikan', accent: '#E07A5F', target: 'works' },
-  { code: '02', label: 'Proposal Drive', sub: 'Dokumen Riset & UX', accent: '#E5B95C', target: 'works' },
-  { code: '04', label: 'Anggota Tim', sub: 'Kelompok 6 · Sixth Senses', accent: '#52C4A0', target: 'team' },
-  { code: '06', label: 'Sensor Interaksi', sub: 'Deck 3D & Animasi Cepat', accent: '#6B94E8', target: 'works' }
-];
-
-// Page 1 (Beranda): Focused single-screen opening with balanced framing + 3D Orbital Kinetic Deck
+// Page 1 (Beranda): Clean, minimal, futuristic single-screen opening
 export function HeroSection({ portfolio, onNavigate, ready = true }) {
   const canvasRef = useRef(null);
 
@@ -34,9 +26,7 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
   return (
     <section className="hero-page">
       <canvas ref={canvasRef} className="caustics-canvas" aria-hidden="true" />
-
-      {/* Ambient Kinetic Framing Elements (Vernier Ruler, 6-Sensor Radar, Live Grid Matrix) */}
-      <HeroAmbientElements />
+      <HeroOrbitalHalo />
 
       <div className="container container-wide hero-center-stage">
         <div className="hero-center-content">
@@ -127,7 +117,7 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
               'binding routes -> [Karya, Anggota Tim]'
             ]}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
               <p className="hero-lead">{portfolio.tagline}</p>
 
               <div className="hero-page-actions">
@@ -155,47 +145,21 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
               </div>
             </div>
           </TerminalRenderBox>
-
-          {/* Quick Interactive Navigation Telemetry Strip */}
-          <div className="hero-stats-strip">
-            {QUICK_STATS.map((st, idx) => (
-              <motion.button
-                key={st.label}
-                type="button"
-                className="hero-stat-pill"
-                style={{ '--stat-accent': st.accent }}
-                initial={{ opacity: 0, y: 10 }}
-                animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                transition={{ duration: 0.28, delay: 0.24 + idx * 0.04 }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => onNavigate(st.target)}
-              >
-                <span className="hero-stat-num" style={{ color: st.accent }}>{st.code}</span>
-                <span className="hero-stat-text">
-                  <strong>{st.label}</strong>
-                  <small>{st.sub}</small>
-                </span>
-              </motion.button>
-            ))}
-          </div>
         </div>
       </div>
 
-      {/* Terminal Box 5: Interactive 3D Kinetic Showcase Deck */}
+      {/* Terminal Box 5: Sleek Futuristic 4-Node Info Rail */}
       <TerminalRenderBox
         ready={ready}
-        delay={230}
-        duration={380}
+        delay={220}
+        duration={360}
+        compact
         accent="#E07A5F"
-        label="stage::kinetic-orbit-3d"
-        logs={[
-          'calibrating 3D orbital perspective deck [4 nodes]...',
-          'mounting live IoT, EkonLab, Drive & Team previews [OK]'
-        ]}
+        label="stage::info-rail"
+        logs={['mounting 4-node futuristic showcase rail [OK]']}
         className="hero-marquee-wrap"
       >
-        <SixthSensesKineticDock members={portfolio.members} onNavigate={onNavigate} />
+        <FuturisticInfoRail onNavigate={onNavigate} />
       </TerminalRenderBox>
     </section>
   );
