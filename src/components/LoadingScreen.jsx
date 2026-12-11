@@ -1,10 +1,8 @@
 /**
  * LOADING SCREEN - Fast Eye-Friendly Terminal Kernel & Split-Shutter
  *
- * Compact ~1.55s sequence so users never wait long while still feeling dynamic:
- * 1) Blueprint perimeter + 00 -> 100% counter & 4 terminal cards (Industri, Pendidikan, Proposal, Tim).
- * 2) Clean snap into The Sixth / SIXTH SENSES mark in low-glare charcoal-slate tones.
- * 3) Split shutters part smoothly while triggering the Hero terminal wave right away.
+ * Compact ~1.55s sequence responsive across mobile (360px), tablet (768px),
+ * short laptops (640px height), and desktop.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, animate } from 'framer-motion';
@@ -15,32 +13,32 @@ const MODULES = [
     title: 'Industri',
     cmd: '> mounting Wisata Kota Batu [✓]',
     color: '#E07A5F',
-    fromX: -72,
-    fromY: -46,
+    fromX: -54,
+    fromY: -36,
   },
   {
     code: 'sys::web-02',
     title: 'Pendidikan',
     cmd: '> mounting EkonLab UI [✓]',
     color: '#6B94E8',
-    fromX: 72,
-    fromY: -46,
+    fromX: 54,
+    fromY: -36,
   },
   {
     code: 'sys::docs',
     title: '2 Proposal',
     cmd: '> linking Google Drive [✓]',
     color: '#E5B95C',
-    fromX: -72,
-    fromY: 46,
+    fromX: -54,
+    fromY: 36,
   },
   {
     code: 'sys::team',
     title: 'Kelompok 6',
     cmd: '> binding 4 team profiles [✓]',
     color: '#52C4A0',
-    fromX: 72,
-    fromY: 46,
+    fromX: 54,
+    fromY: 36,
   },
 ];
 
@@ -114,100 +112,59 @@ export function LoadingScreen({ onRevealStart, onDone }) {
 
   return (
     <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        pointerEvents: isOpen ? 'none' : 'auto',
-        overflow: 'hidden',
-      }}
+      className="loader-root"
+      style={{ pointerEvents: isOpen ? 'none' : 'auto' }}
     >
       {/* Top & Bottom Eye-Friendly Slate Split Shutters */}
       <motion.div
         initial={{ y: '0%' }}
         animate={{ y: isOpen ? '-103%' : '0%' }}
         transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '50.5%',
-          backgroundColor: '#121418',
-          borderBottom: isOpen ? '2px solid #E07A5F' : '0px solid transparent',
-        }}
+        className="loader-shutter loader-shutter-top"
+        style={{ borderBottom: isOpen ? '2px solid #E07A5F' : '0px solid transparent' }}
       />
       <motion.div
         initial={{ y: '0%' }}
         animate={{ y: isOpen ? '103%' : '0%' }}
         transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: '50.5%',
-          backgroundColor: '#121418',
-          borderTop: isOpen ? '2px solid #6B94E8' : '0px solid transparent',
-        }}
+        className="loader-shutter loader-shutter-bottom"
+        style={{ borderTop: isOpen ? '2px solid #6B94E8' : '0px solid transparent' }}
       />
 
       {/* Center Terminal Kernel Stage */}
       <motion.div
         animate={{ opacity: isOpen ? 0 : 1, scale: isOpen ? 1.03 : 1 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        style={{
-          position: 'relative',
-          zIndex: 2,
-          width: '100%',
-          height: '100%',
-          display: 'grid',
-          placeItems: 'center',
-          padding: 'clamp(16px, 4vw, 48px)',
-        }}
+        className="loader-stage"
       >
         {/* Subtle Blueprint Perimeter Lines */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          style={{ position: 'absolute', top: 24, left: 24, right: 24, height: 1, backgroundColor: '#2A2F3D', transformOrigin: 'left center' }}
+          className="loader-line loader-line-top"
         />
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          style={{ position: 'absolute', bottom: 24, left: 24, right: 24, height: 1, backgroundColor: '#2A2F3D', transformOrigin: 'right center' }}
+          className="loader-line loader-line-bottom"
         />
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          style={{ position: 'absolute', top: 24, bottom: 24, left: 24, width: 1, backgroundColor: '#2A2F3D', transformOrigin: 'top center' }}
+          className="loader-line loader-line-left"
         />
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          style={{ position: 'absolute', top: 24, bottom: 24, right: 24, width: 1, backgroundColor: '#2A2F3D', transformOrigin: 'bottom center' }}
+          className="loader-line loader-line-right"
         />
 
         {/* Top Telemetry */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 38,
-            left: 38,
-            right: 38,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontFamily: 'var(--font-mono, monospace)',
-            fontSize: 11,
-            color: '#A3AAB8',
-            letterSpacing: '0.08em',
-          }}
-        >
+        <div className="loader-telemetry">
           <span>THE-SIXTH // QUICK INIT</span>
           <span style={{ color: '#52C4A0' }}>READY</span>
         </div>
@@ -217,98 +174,41 @@ export function LoadingScreen({ onRevealStart, onDone }) {
             <motion.div
               key="assemble-stage"
               exit={{ scale: 0.86, opacity: 0, transition: { duration: 0.16, ease: [0.76, 0, 0.24, 1] } }}
-              style={{
-                width: '100%',
-                maxWidth: 560,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 16,
-              }}
+              className="loader-assemble-wrap"
             >
               {/* Counter + Boot Command */}
               <div style={{ textAlign: 'center' }}>
-                <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: 8 }}>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono, monospace)',
-                      fontSize: 'clamp(44px, 9vw, 76px)',
-                      fontWeight: 700,
-                      lineHeight: 0.9,
-                      color: '#E6E8EE',
-                      letterSpacing: '-0.04em',
-                    }}
-                  >
+                <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6 }}>
+                  <span className="loader-counter">
                     {String(counter).padStart(2, '0')}
                   </span>
-                  <span style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 15, fontWeight: 700, color: '#E07A5F' }}>
-                    %
-                  </span>
+                  <span className="loader-counter-pct">%</span>
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 11, color: '#A3AAB8', marginTop: 6 }}>
+                <div className="loader-boot-cmd">
                   › assembling sixth-senses portfolio nodes...
                 </div>
               </div>
 
               {/* 4 Terminal Module Cards */}
-              <div
-                style={{
-                  width: '100%',
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                  gap: 12,
-                }}
-              >
+              <div className="loader-modules-grid">
                 {MODULES.map((m, i) => (
                   <motion.div
                     key={m.code}
                     initial={{ opacity: 0, x: m.fromX, y: m.fromY, scale: 0.85 }}
                     animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1], delay: 0.04 + i * 0.06 }}
-                    style={{
-                      backgroundColor: '#181B22',
-                      border: `1px solid ${m.color}`,
-                      borderRadius: 10,
-                      overflow: 'hidden',
-                    }}
+                    className="loader-mod-card"
+                    style={{ borderColor: m.color }}
                   >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        padding: '6px 10px',
-                        backgroundColor: '#1F2430',
-                        borderBottom: '1px solid #2A2F3D',
-                        fontFamily: 'var(--font-mono, monospace)',
-                        fontSize: 10,
-                        color: m.color,
-                      }}
-                    >
-                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#E07A5F' }} />
-                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#E5B95C' }} />
-                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#52C4A0' }} />
-                      <span style={{ marginLeft: 4, fontWeight: 700 }}>{m.code}</span>
+                    <div className="loader-mod-chrome" style={{ color: m.color }}>
+                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#E07A5F', flexShrink: 0 }} />
+                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#E5B95C', flexShrink: 0 }} />
+                      <span style={{ width: 6, height: 6, borderRadius: 999, backgroundColor: '#52C4A0', flexShrink: 0 }} />
+                      <span className="loader-mod-code">{m.code}</span>
                     </div>
-                    <div style={{ padding: '11px 12px 13px' }}>
-                      <strong
-                        style={{
-                          display: 'block',
-                          fontFamily: 'var(--font-display, sans-serif)',
-                          fontSize: 'clamp(14px, 2.2vw, 17px)',
-                          color: '#E6E8EE',
-                          marginBottom: 4,
-                        }}
-                      >
-                        {m.title}
-                      </strong>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono, monospace)',
-                          fontSize: 10,
-                          color: m.color,
-                        }}
-                      >
+                    <div className="loader-mod-body">
+                      <strong className="loader-mod-title">{m.title}</strong>
+                      <span className="loader-mod-cmd" style={{ color: m.color }}>
                         {m.cmd}
                       </span>
                     </div>
@@ -343,43 +243,16 @@ export function LoadingScreen({ onRevealStart, onDone }) {
                     borderRadius: 14,
                   }}
                 />
-                <div
-                  style={{
-                    position: 'relative',
-                    backgroundColor: '#181B22',
-                    border: '1.5px solid #3B4254',
-                    borderRadius: 14,
-                    padding: '15px 32px',
-                    textAlign: 'center',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-display, sans-serif)',
-                      fontWeight: 800,
-                      fontSize: 'clamp(28px, 6vw, 48px)',
-                      color: '#E6E8EE',
-                      lineHeight: 1,
-                      letterSpacing: '-0.02em',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    The Sixth
-                  </div>
+                <div className="loader-emblem-box">
+                  <div className="loader-emblem-title">The Sixth</div>
                 </div>
               </div>
 
               <motion.span
-                initial={{ letterSpacing: '0.42em', opacity: 0 }}
-                animate={{ letterSpacing: '0.24em', opacity: 1 }}
+                initial={{ letterSpacing: '0.36em', opacity: 0 }}
+                animate={{ letterSpacing: '0.2em', opacity: 1 }}
                 transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
-                style={{
-                  fontFamily: 'var(--font-mono, monospace)',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: '#E5B95C',
-                  textTransform: 'uppercase',
-                }}
+                className="loader-emblem-sub"
               >
                 SIXTH SENSES · KELOMPOK 6
               </motion.span>
@@ -391,20 +264,7 @@ export function LoadingScreen({ onRevealStart, onDone }) {
         <button
           type="button"
           onClick={handleSkipClick}
-          style={{
-            position: 'absolute',
-            bottom: 38,
-            right: 38,
-            backgroundColor: '#181B22',
-            border: '1px solid #3B4254',
-            color: '#E6E8EE',
-            fontFamily: 'var(--font-mono, monospace)',
-            fontSize: 11,
-            fontWeight: 700,
-            padding: '7px 14px',
-            borderRadius: 7,
-            cursor: 'pointer',
-          }}
+          className="loader-skip-btn"
         >
           Lewati →
         </button>

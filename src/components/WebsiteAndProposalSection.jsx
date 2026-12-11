@@ -128,18 +128,32 @@ export function WebsiteAndProposalSection({
   const [reloadNonce, setReloadNonce] = useState(0);
   const [fullscreenDoc, setFullscreenDoc] = useState(false);
   const [fullscreenWeb, setFullscreenWeb] = useState(false);
-  const [isMobileScreen, setIsMobileScreen] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth < 640
-  );
+  const [screenBucket, setScreenBucket] = useState(() => {
+    if (typeof window === 'undefined') return 'desktop';
+    if (window.innerWidth < 640) return 'mobile';
+    if (window.innerWidth < 1060) return 'tablet';
+    return 'desktop';
+  });
 
   useEffect(() => {
-    const onResize = () => setIsMobileScreen(window.innerWidth < 640);
+    const onResize = () => {
+      if (window.innerWidth < 640) setScreenBucket('mobile');
+      else if (window.innerWidth < 1060) setScreenBucket('tablet');
+      else setScreenBucket('desktop');
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
   const cardsWrapRef = useRef(null);
-  const panelIframeHeight = isMobileScreen ? 420 : layoutMode === 'split' ? 580 : 640;
+  const panelIframeHeight =
+    screenBucket === 'mobile'
+      ? 430
+      : screenBucket === 'tablet'
+        ? 520
+        : layoutMode === 'split'
+          ? 580
+          : 640;
 
   const activeSite = websites[activeIndex] || websites[0];
   const activeDoc = documents[activeIndex] || documents[0];
@@ -201,11 +215,11 @@ export function WebsiteAndProposalSection({
         >
           <div className="works-top-header" style={{ marginBottom: 0 }}>
             <div>
-              <h1 className="section-title" style={{ fontSize: 'clamp(22px, 2.5vw, 29px)' }}>
+              <h1 className="section-title" style={{ fontSize: 'clamp(21px, 2.5vw, 29px)' }}>
                 2 UI Website &amp; 2 Proposal
               </h1>
             </div>
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="works-top-actions">
               <div className="layout-mode-group" role="group" aria-label="Mode tampilan">
                 {LAYOUT_MODES.map((m) => {
                   const active = layoutMode === m.id;
@@ -230,7 +244,7 @@ export function WebsiteAndProposalSection({
               </div>
               <motion.button
                 type="button"
-                className="btn btn-outline btn-sm"
+                className="btn btn-outline btn-sm works-team-btn"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onNavigate('team')}
@@ -280,66 +294,73 @@ export function WebsiteAndProposalSection({
                 }}
               >
                 <div className="preview-toolbar">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="preview-toolbar-title">
                     <span className="panel-dot" style={{ backgroundColor: activeSite?.accent }} />
-                    <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-main)' }}>
+                    <strong className="preview-toolbar-label">
                       UI {activeSite?.index} · {activeSite?.domain} ({viewport === 'desktop' ? (layoutMode === 'web' ? 'Desktop 1:1' : 'Desktop') : viewport === 'tablet' ? 'Tablet 768px' : 'Mobile 390px'})
                     </strong>
                   </div>
 
                   <div className="viewport-controls">
-                    {VIEWPORTS.map(({ id, label, Icon }) => {
-                      const active = viewport === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          className={`vp-btn ${active ? 'is-active' : ''}`}
-                          onClick={() => setViewport(id)}
-                          title={label}
-                        >
-                          {active && (
-                            <motion.span
-                              layoutId="worksViewportBg"
-                              className="vp-btn-bg"
-                              transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                            />
-                          )}
-                          <span className="vp-btn-content">
-                            <Icon size={13} />
-                          </span>
-                        </button>
-                      );
-                    })}
-                    <motion.button
-                      type="button"
-                      className="vp-btn"
-                      whileTap={{ rotate: 180 }}
-                      transition={{ duration: 0.28 }}
-                      onClick={() => setReloadNonce((n) => n + 1)}
-                      title="Muat ulang preview"
-                    >
-                      <RefreshCw size={13} />
-                    </motion.button>
-                    <button type="button" className="vp-btn" onClick={() => setFullscreenWeb(true)}>
-                      <Maximize2 size={12} /> Penuh
-                    </button>
-                    <button
-                      type="button"
-                      className="vp-btn"
-                      onClick={() => onOpenDetail(activeSite?.id)}
-                    >
-                      <TextRollLink label="DETAIL" asSpan />
-                    </button>
-                    <a
-                      className="btn btn-primary btn-sm"
-                      style={{ backgroundColor: activeSite?.accent }}
-                      href={activeSite?.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ExternalLink size={12} /> Buka
-                    </a>
+                    <div className="vp-device-group">
+                      {VIEWPORTS.map(({ id, label, Icon }) => {
+                        const active = viewport === id;
+                        return (
+                          <button
+                            key={id}
+                            type="button"
+                            className={`vp-btn ${active ? 'is-active' : ''}`}
+                            onClick={() => setViewport(id)}
+                            title={label}
+                            aria-label={`Viewport ${label}`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="worksViewportBg"
+                                className="vp-btn-bg"
+                                transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                              />
+                            )}
+                            <span className="vp-btn-content">
+                              <Icon size={13} />
+                            </span>
+                          </button>
+                        );
+                      })}
+                      <motion.button
+                        type="button"
+                        className="vp-btn"
+                        whileTap={{ rotate: 180 }}
+                        transition={{ duration: 0.28 }}
+                        onClick={() => setReloadNonce((n) => n + 1)}
+                        title="Muat ulang preview"
+                        aria-label="Muat ulang preview"
+                      >
+                        <RefreshCw size={13} />
+                      </motion.button>
+                    </div>
+
+                    <div className="vp-action-group">
+                      <button type="button" className="vp-btn" onClick={() => setFullscreenWeb(true)}>
+                        <Maximize2 size={12} /> Penuh
+                      </button>
+                      <button
+                        type="button"
+                        className="vp-btn"
+                        onClick={() => onOpenDetail(activeSite?.id)}
+                      >
+                        <TextRollLink label="DETAIL" asSpan />
+                      </button>
+                      <a
+                        className="btn btn-primary btn-sm"
+                        style={{ backgroundColor: activeSite?.accent }}
+                        href={activeSite?.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink size={12} /> Buka
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -484,14 +505,14 @@ export function WebsiteAndProposalSection({
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Globe size={18} color={activeSite?.accent} />
-                  <strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>{activeSite?.title}</strong>
+              <div className="modal-fullscreen-header">
+                <div className="preview-toolbar-title">
+                  <Globe size={18} color={activeSite?.accent} style={{ flexShrink: 0 }} />
+                  <strong className="modal-fullscreen-title">{activeSite?.title}</strong>
                 </div>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div className="modal-fullscreen-actions">
                   <a
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-sm"
                     style={{ backgroundColor: activeSite?.accent }}
                     href={activeSite?.url}
                     target="_blank"
@@ -499,7 +520,7 @@ export function WebsiteAndProposalSection({
                   >
                     <ExternalLink size={14} /> Buka di Tab Baru
                   </a>
-                  <button type="button" className="btn btn-outline" onClick={() => setFullscreenWeb(false)}>
+                  <button type="button" className="btn btn-outline btn-sm" onClick={() => setFullscreenWeb(false)}>
                     <X size={15} /> Tutup
                   </button>
                 </div>
@@ -533,21 +554,21 @@ export function WebsiteAndProposalSection({
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <FileText size={18} color="var(--acc-amber)" />
-                  <strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>{activeDoc?.title}</strong>
+              <div className="modal-fullscreen-header">
+                <div className="preview-toolbar-title">
+                  <FileText size={18} color="var(--acc-amber)" style={{ flexShrink: 0 }} />
+                  <strong className="modal-fullscreen-title">{activeDoc?.title}</strong>
                 </div>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div className="modal-fullscreen-actions">
                   <a
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-sm"
                     href={resolvedDrive.openUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <ExternalLink size={14} /> Buka di Google Drive
                   </a>
-                  <button type="button" className="btn btn-outline" onClick={() => setFullscreenDoc(false)}>
+                  <button type="button" className="btn btn-outline btn-sm" onClick={() => setFullscreenDoc(false)}>
                     <X size={15} /> Tutup
                   </button>
                 </div>

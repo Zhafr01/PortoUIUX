@@ -431,6 +431,27 @@ function DesktopTeamSplitScroll({ members, ready }) {
 function MobileTeamStack({ members, ready }) {
   const [selectedCode, setSelectedCode] = useState(members[0]?.code || '01');
 
+  useEffect(() => {
+    const cards = members
+      .map((m) => document.getElementById(`mobile-member-${m.code}`))
+      .filter(Boolean);
+    if (!cards.length || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setSelectedCode(visible[0].target.id.replace('mobile-member-', ''));
+        }
+      },
+      { threshold: [0.35, 0.6], rootMargin: '-70px 0px -25% 0px' }
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, [members]);
+
   function jumpToMember(code) {
     setSelectedCode(code);
     const el = document.getElementById(`mobile-member-${code}`);

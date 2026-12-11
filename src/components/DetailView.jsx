@@ -5,7 +5,7 @@ import { ScaledPreviewFrame } from './ScaledPreviewFrame';
 import { TerminalCurtain, TerminalRenderBox, useTerminalRender } from './TerminalRenderBox';
 
 const DETAIL_VIEWPORTS = [
-  { id: 'desktop', label: 'Desktop 1280px', Icon: Monitor },
+  { id: 'desktop', label: 'Desktop', Icon: Monitor },
   { id: 'tablet', label: 'Tablet', Icon: Tablet },
   { id: 'mobile', label: 'Mobile', Icon: Smartphone }
 ];
@@ -94,7 +94,7 @@ export function DetailView({ site, onBack, ready = true }) {
           logs={['binding return route & live url...']}
           style={{ marginBottom: 24 }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+          <div className="detail-nav-actions">
             <motion.button
               type="button"
               className="btn btn-outline"
@@ -193,7 +193,7 @@ export function DetailView({ site, onBack, ready = true }) {
         <div className="live-preview-shell">
           <div style={{ opacity: previewTerm.isDone ? 1 : 0, transition: 'opacity 0.2s ease' }}>
             <div className="preview-toolbar">
-              <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+              <strong className="detail-preview-url">
                 LIVE PREVIEW · {site.displayUrl}
               </strong>
               <div className="viewport-controls">
