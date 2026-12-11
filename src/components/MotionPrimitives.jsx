@@ -79,12 +79,12 @@ export function TextScramble({ words = ['KELOMPOK 06', 'SIXTH SENSES'] }) {
     startRef.current = performance.now();
     const timer = window.setInterval(() => {
       const elapsed = (performance.now() - startRef.current) / 1000;
-      if (elapsed >= 4.2) {
+      if (elapsed >= 5.2) {
         startRef.current = performance.now();
         setWordIndex((prev) => (prev + 1) % words.length);
       }
       setTick((t) => t + 1);
-    }, 62); // ~76 ticks per 4.7s from #129 spec
+    }, 74);
 
     return () => window.clearInterval(timer);
   }, [wordsKey, words.length]);
@@ -121,21 +121,21 @@ export function TextScramble({ words = ['KELOMPOK 06', 'SIXTH SENSES'] }) {
             return <span key={`sp-${i}`} style={{ width: 12 }} />;
           }
 
-          const lockTime = 0.25 + i * 0.12;
-          const unlockTime = 3.2 + (chars.length - 1 - i) * 0.05;
+          const lockTime = 0.18 + i * 0.095;
+          const unlockTime = 4.35 + (chars.length - 1 - i) * 0.04;
           const locked = reduced || (elapsed >= lockTime && elapsed < unlockTime);
           const age = elapsed - lockTime;
-          const isNext = !locked && elapsed < lockTime && (i === 0 || elapsed >= 0.25 + (i - 1) * 0.12);
+          const isNext = !locked && elapsed < lockTime && (i === 0 || elapsed >= 0.18 + (i - 1) * 0.095);
 
           let displayChar = ch;
-          let color = '#2EDBA8';
+          let color = '#52C4A0';
           let scale = 1;
-          let opacity = 0.75;
+          let opacity = 0.72;
 
           if (locked) {
             displayChar = ch;
-            color = !reduced && age < 0.22 ? '#FFC83D' : '#F4F4F6';
-            scale = reduced ? 1 : 1 + 0.2 * Math.exp(-Math.max(0, age) * 14);
+            color = !reduced && age < 0.2 ? '#E5B95C' : '#E6E8EE';
+            scale = reduced ? 1 : 1 + 0.14 * Math.exp(-Math.max(0, age) * 14);
             opacity = 1;
           } else {
             const idx = Math.floor(hash01(tick * 131 + i * 977 + wordIndex * 31) * SCRAMBLE_GLYPHS.length);
@@ -198,6 +198,12 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
 
   const isWorksActive = activeView === 'works' || activeView === 'web-01' || activeView === 'web-02';
 
+  const navItems = [
+    { id: 'home', label: 'Beranda', active: activeView === 'home' },
+    { id: 'works', label: 'Karya & Proposal', active: isWorksActive },
+    { id: 'team', label: 'Anggota Tim', active: activeView === 'team' }
+  ];
+
   function handleNav(target) {
     setMobileMenuOpen(false);
     onNavigate(target);
@@ -216,21 +222,22 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
         </button>
 
         <nav className="header-nav" aria-label="Navigasi Utama">
-          <TextRollLink
-            label="Beranda"
-            isActive={activeView === 'home'}
-            onClick={() => handleNav('home')}
-          />
-          <TextRollLink
-            label="Karya & Proposal"
-            isActive={isWorksActive}
-            onClick={() => handleNav('works')}
-          />
-          <TextRollLink
-            label="Anggota Tim"
-            isActive={activeView === 'team'}
-            onClick={() => handleNav('team')}
-          />
+          {navItems.map((item) => (
+            <div key={item.id} className="header-nav-slot">
+              <TextRollLink
+                label={item.label}
+                isActive={item.active}
+                onClick={() => handleNav(item.id)}
+              />
+              {item.active && (
+                <motion.span
+                  layoutId="headerNavUnderline"
+                  className="nav-active-underline"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                />
+              )}
+            </div>
+          ))}
         </nav>
 
         <div className="header-actions">
@@ -242,7 +249,7 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
               onOpenConfig();
             }}
           >
-            Atur Link &amp; Tim
+            Edit Tim
           </button>
 
           <button
@@ -265,30 +272,19 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.18 }}
           >
             <div className="container container-wide mobile-nav-list">
-              <button
-                type="button"
-                className={`mobile-nav-item ${activeView === 'home' ? 'is-active' : ''}`}
-                onClick={() => handleNav('home')}
-              >
-                Beranda
-              </button>
-              <button
-                type="button"
-                className={`mobile-nav-item ${isWorksActive ? 'is-active' : ''}`}
-                onClick={() => handleNav('works')}
-              >
-                Karya &amp; Proposal
-              </button>
-              <button
-                type="button"
-                className={`mobile-nav-item ${activeView === 'team' ? 'is-active' : ''}`}
-                onClick={() => handleNav('team')}
-              >
-                Anggota Tim
-              </button>
+              {navItems.map((item) => (
+                <button
+                  key={`mob-${item.id}`}
+                  type="button"
+                  className={`mobile-nav-item ${item.active ? 'is-active' : ''}`}
+                  onClick={() => handleNav(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
               <button
                 type="button"
                 className="btn btn-primary"
@@ -298,7 +294,7 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
                   onOpenConfig();
                 }}
               >
-                Atur Link &amp; Tim
+                Edit Anggota Tim
               </button>
             </div>
           </motion.div>
@@ -309,7 +305,7 @@ export function HideOnScrollHeader({ onNavigate, onOpenConfig, activeView }) {
 }
 
 // Motion Prompt #092 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#092
-// Left-to-right viewport wipe: enters -100% -> 0% over 0.4s, swaps view while covered, exits 0% -> 100% over 0.45s.
+// Snappy eye-friendly dark slate viewport wipe: 0.26s cover -> swap -> 0.34s uncover.
 export function PageTransitionWipe({ phase }) {
   return (
     <AnimatePresence>
@@ -319,8 +315,8 @@ export function PageTransitionWipe({ phase }) {
           initial={{ x: '-100%' }}
           animate={
             phase === 'covering'
-              ? { x: '0%', transition: { duration: 0.48, ease: [0.645, 0.045, 0.355, 1] } }
-              : { x: '100%', transition: { duration: 0.62, ease: [0.645, 0.045, 0.355, 1] } }
+              ? { x: '0%', transition: { duration: 0.26, ease: [0.645, 0.045, 0.355, 1] } }
+              : { x: '100%', transition: { duration: 0.34, ease: [0.645, 0.045, 0.355, 1] } }
           }
           exit={{ x: '100%' }}
         >

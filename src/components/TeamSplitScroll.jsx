@@ -4,19 +4,24 @@ import { ArrowDown, ArrowUp, Camera, Edit3 } from 'lucide-react';
 import { TerminalCurtain, TerminalRenderBox, useTerminalRender } from './TerminalRenderBox';
 
 // Motion Prompt #244 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#244
-// Page 3: Sticky Split-Scroll + Per-Element Terminal Renderer on entry
+// Page 3: Sticky Split-Scroll + Snappy Per-Element Terminal Renderer on entry
 function MemberPhotoPanel({ member, index, s, ready }) {
   const y = useTransform(s, (val) => `${(index - val) * 100}%`);
   const term = useTerminalRender({
     ready: index === 0 ? ready : true,
-    delay: index === 0 ? 360 : 0,
-    duration: index === 0 ? 1280 : 0,
+    delay: index === 0 ? 100 : 0,
+    duration: index === 0 ? 400 : 0,
   });
   const showOverlay = index === 0 && !term.isDone;
 
   return (
     <motion.div className="split-panel split-panel-photo" style={{ y }}>
-      <div className="photo-frame" style={{ borderColor: member.accent }}>
+      <motion.div
+        className="photo-frame"
+        style={{ borderColor: member.accent }}
+        whileHover={{ y: -3 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+      >
         <div
           style={{
             display: 'flex',
@@ -24,7 +29,7 @@ function MemberPhotoPanel({ member, index, s, ready }) {
             gap: 'inherit',
             height: '100%',
             opacity: showOverlay ? 0 : 1,
-            transition: 'opacity 0.24s ease',
+            transition: 'opacity 0.2s ease',
           }}
         >
           <div className="photo-frame-top">
@@ -38,19 +43,19 @@ function MemberPhotoPanel({ member, index, s, ready }) {
             ) : (
               <div className="member-avatar-placeholder" aria-label={`Placeholder foto ${member.name}`}>
                 <svg viewBox="0 0 240 260" width="190" height="206" aria-hidden="true">
-                  <rect x="0" y="0" width="240" height="260" rx="16" fill="#0B0B0F" />
+                  <rect x="0" y="0" width="240" height="260" rx="16" fill="#14171E" />
                   <circle cx="120" cy="92" r="42" fill={member.accent} />
                   <path
                     d="M44 240 C44 176 80 150 120 150 C160 150 196 176 196 240 Z"
-                    fill="#1E1E28"
+                    fill="#20242E"
                     stroke={member.accent}
-                    strokeWidth="4"
+                    strokeWidth="3.5"
                   />
                   <text
                     x="120"
                     y="102"
                     textAnchor="middle"
-                    fill="#070709"
+                    fill="#111318"
                     fontSize="28"
                     fontWeight="800"
                     fontFamily="monospace"
@@ -59,7 +64,7 @@ function MemberPhotoPanel({ member, index, s, ready }) {
                   </text>
                 </svg>
                 <span className="avatar-hint">
-                  <Camera size={13} /> Belum ada foto. Klik &quot;Atur Link &amp; Tim&quot;
+                  <Camera size={13} /> Belum ada foto. Klik &quot;Edit Tim&quot;
                 </span>
               </div>
             )}
@@ -76,13 +81,12 @@ function MemberPhotoPanel({ member, index, s, ready }) {
               label={`member-${member.code}::portrait`}
               logs={[
                 `resolving portrait slot #${member.code}...`,
-                'rendering avatar frame',
-                'locking border accent [OK]'
+                'rendering avatar frame [OK]'
               ]}
             />
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -92,8 +96,8 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
   const cardRef = useRef(null);
   const term = useTerminalRender({
     ready: index === 0 ? ready : true,
-    delay: index === 0 ? 640 : 0,
-    duration: index === 0 ? 1360 : 0,
+    delay: index === 0 ? 180 : 0,
+    duration: index === 0 ? 440 : 0,
   });
   const showOverlay = index === 0 && !term.isDone;
 
@@ -118,13 +122,14 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
       <div
         ref={cardRef}
         className="spotlight-card member-info-card"
+        style={{ '--card-accent': member.accent }}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
       >
         <div
           style={{
             opacity: showOverlay ? 0 : 1,
-            transition: 'opacity 0.24s ease',
+            transition: 'opacity 0.2s ease',
             height: '100%',
             display: 'flex',
             flexDirection: 'column',
@@ -140,7 +145,7 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
             </span>
 
             <div>
-              <span className="member-nim-badge" style={{ backgroundColor: member.accent, color: '#070709' }}>
+              <span className="member-nim-badge" style={{ backgroundColor: member.accent, color: '#111318' }}>
                 NIM · {member.nim}
               </span>
             </div>
@@ -149,14 +154,20 @@ function MemberInfoPanel({ member, index, s, onOpenConfig, ready }) {
 
             <strong style={{ fontSize: 16, color: member.accent }}>{member.role}</strong>
 
-            <p style={{ color: 'var(--text-muted)', fontSize: 15, maxWidth: '42ch' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: 15, maxWidth: '42ch', lineHeight: 1.65 }}>
               {member.focus}
             </p>
 
             <div style={{ marginTop: 'auto', paddingTop: 12 }}>
-              <button type="button" className="btn btn-outline btn-sm" onClick={onOpenConfig}>
-                <Edit3 size={13} /> Edit Nama, NIM & Foto
-              </button>
+              <motion.button
+                type="button"
+                className="btn btn-outline btn-sm"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onOpenConfig}
+              >
+                <Edit3 size={13} /> Edit Nama, NIM &amp; Foto
+              </motion.button>
             </div>
           </div>
         </div>
@@ -233,14 +244,14 @@ export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
       aria-label="Anggota Tim Kelompok 6"
     >
       <div className="team-split-sticky">
-        {/* Top bar inside sticky viewport (padded cleanly below fixed navbar) */}
+        {/* Top bar inside sticky viewport */}
         <div className="team-sticky-topbar">
           <TerminalRenderBox
             ready={ready}
-            delay={60}
-            duration={920}
+            delay={0}
+            duration={300}
             compact
-            accent="#FF5A2C"
+            accent="#E07A5F"
             label="team::sticky-topbar"
             logs={['binding sticky split-scroll #244 controls [01/04]...']}
             style={{ width: '100%' }}
@@ -315,7 +326,7 @@ export function TeamSplitScroll({ members, onOpenConfig, ready = true }) {
             ))}
           </div>
 
-          {/* White Center Divider + Interactive Dots */}
+          {/* Center Divider + Interactive Dots */}
           <div className="ms-divider" aria-label="Pilih Anggota Tim">
             {members.map((member, i) => (
               <button

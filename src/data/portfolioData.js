@@ -1,15 +1,15 @@
 /**
  * Portfolio Configuration for Mata Kuliah UI/UX (The Sixth / Kelompok 6)
- * Format: 2 UI Websites + 2 Proposals (Google Drive) + 4 Anggota Tim
+ * Format: 2 UI Websites (Industri & Pendidikan) + 2 Proposals (Google Drive) + 4 Anggota Tim
  */
 
-export const STORAGE_KEY = 'kelompok6_uiux_portfolio_links_v3';
+export const STORAGE_KEY = 'kelompok6_uiux_team_v4';
 
 export const DEFAULT_PORTFOLIO = {
   course: 'Mata Kuliah UI/UX',
   group: 'The Sixth (Kelompok 6)',
   semester: '2026 · Studio Perancangan Antarmuka',
-  tagline: '2 UI Website Akhir, 2 Dokumen Proposal Google Drive, dan 4 Anggota Kelompok 6.',
+  tagline: '2 UI Website Akhir (Industri & Pendidikan), 2 Proposal Google Drive, dan 4 Anggota Kelompok 6.',
   members: [
     {
       code: '01',
@@ -18,7 +18,7 @@ export const DEFAULT_PORTFOLIO = {
       role: 'Lead UI & Design System',
       focus: 'Merancang sistem komponen modular, skala tipografi editorial, dan token warna solid tanpa gradien.',
       photoUrl: '',
-      accent: '#FF5A2C'
+      accent: '#E07A5F'
     },
     {
       code: '02',
@@ -27,7 +27,7 @@ export const DEFAULT_PORTFOLIO = {
       role: 'UX Researcher',
       focus: 'Memimpin wawancara pengguna, penyusunan User Persona, Empathy Map, serta Information Architecture.',
       photoUrl: '',
-      accent: '#2F6BEB'
+      accent: '#6B94E8'
     },
     {
       code: '03',
@@ -36,7 +36,7 @@ export const DEFAULT_PORTFOLIO = {
       role: 'Interaction Designer',
       focus: 'Mengembangkan alur prototipe interaktif, micro-interactions, dan sinkronisasi transisi halaman.',
       photoUrl: '',
-      accent: '#2EDBA8'
+      accent: '#52C4A0'
     },
     {
       code: '04',
@@ -45,76 +45,78 @@ export const DEFAULT_PORTFOLIO = {
       role: 'Usability & Frontend',
       focus: 'Melakukan Usability Testing (SUS), validasi kontras aksesibilitas, dan integrasi live web preview.',
       photoUrl: '',
-      accent: '#FFC83D'
+      accent: '#E5B95C'
     }
   ],
   websites: [
     {
       id: 'web-01',
       index: '01',
-      title: 'KopiLoka: Digital Ordering UI',
-      category: 'UI 01 · E-Commerce Web',
+      domain: 'Industri',
+      title: 'Industri: Monitoring Wisata Kota Batu',
+      category: 'UI 01 · Bidang Industri',
       year: '2026',
-      role: 'UX Research · Design System · Responsive Web',
-      accent: '#FF5A2C',
-      url: './projects/web-01/index.html',
-      displayUrl: 'kopiloka.kelompok6.uiux',
-      isSampleLocal: true,
+      role: 'UX Research · Dashboard UI · IoT Monitoring',
+      accent: '#E07A5F',
+      url: 'https://zhafr01.github.io/PortofolioIndustri/',
+      displayUrl: 'zhafr01.github.io/PortofolioIndustri',
+      isSampleLocal: false,
       summary:
-        'Implementasi UI website pemesanan kopi spesialti dengan alur checkout 3 langkah dan hierarki visual hitam-coral solid.',
+        'Sistem monitoring destinasi wisata terpadu untuk pengunjung, pengelola, dan pemerintah Kota Batu. Memantau kunjungan real-time, sensor IoT, dan pengelolaan ekspansi berbasis data.',
       metrics: [
-        { label: 'Task Completion', value: '96%' },
-        { label: 'Avg. Checkout', value: '24 dtk' },
-        { label: 'SUS Score', value: '88 / 100' }
+        { label: 'Bidang Proyek', value: 'Industri' },
+        { label: 'Pemangku Peran', value: '3 Peran' },
+        { label: 'Mode Data', value: 'Real-Time' }
       ],
       highlights: [
-        'Arsitektur informasi kategori minuman dengan filter cepat satu sentuhan.',
-        'Kartu produk interaktif dengan ringkasan kustomisasi ukuran & tingkat gula.',
-        'Hierarki visual hitam solid beraksen vermilion tanpa dekorasi berlebihan.'
+        'Antarmuka monitoring destinasi wisata terpadu untuk pengunjung, pengelola, dan pemerintah Kota Batu.',
+        'Visualisasi data kunjungan real-time dan integrasi status sensor IoT yang mudah dipindai.',
+        'Struktur navigasi operasional berbasis data untuk mendukung evaluasi dan ekspansi destinasi.'
       ],
       previewFront: {
-        badge: 'UI AKHIR 01',
-        headline: 'Menu & Express Pickup',
-        blocks: ['Kopi Susu Gula Aren', 'Checkout 3 Langkah']
+        badge: 'UI 01 · INDUSTRI',
+        headline: 'Monitoring Wisata Batu',
+        blocks: ['Kunjungan Real-Time', 'Sensor IoT Terpadu']
       },
       previewAlt: {
-        badge: 'WIREFRAME 01',
-        headline: 'Alur Pemesanan',
-        blocks: ['Pilih → Kustomisasi', 'Ringkasan → Ambil']
+        badge: 'PROPOSAL 01',
+        headline: 'Bidang Industri',
+        blocks: ['Pengunjung · Pengelola', 'Pemerintah Kota Batu']
       }
     },
     {
       id: 'web-02',
       index: '02',
-      title: 'JalurKampus: Campus Mobility UI',
-      category: 'UI 02 · Campus Utility',
+      domain: 'Pendidikan',
+      title: 'Pendidikan: EkonLab',
+      category: 'UI 02 · Bidang Pendidikan',
       year: '2026',
-      role: 'Information Architecture · Prototyping · Accessibility',
-      accent: '#2F6BEB',
-      url: './projects/web-02/index.html',
-      displayUrl: 'jalurkampus.kelompok6.uiux',
-      isSampleLocal: true,
+      role: 'Information Architecture · EdTech UI · Interactive Lab',
+      accent: '#6B94E8',
+      url: 'https://ifaifaifa2006-jpg.github.io/EkonLab/',
+      displayUrl: 'ifaifaifa2006-jpg.github.io/EkonLab',
+      isSampleLocal: false,
       summary:
-        'Implementasi UI platform jadwal shuttle kampus dan ketersediaan ruang belajar berbasis grid modular kontras tinggi.',
+        'EkonLab: Laboratorium Fenomena Ekonomi di bidang pendidikan yang menghadirkan pengalaman belajar interaktif untuk memahami dinamika dan fenomena ekonomi secara visual.',
       metrics: [
-        { label: 'Error Rate', value: '-64%' },
-        { label: 'Findability', value: '94%' },
-        { label: 'WCAG Contrast', value: 'AAA' }
+        { label: 'Bidang Proyek', value: 'Pendidikan' },
+        { label: 'Konsep Utama', value: 'Lab Ekonomi' },
+        { label: 'Pendekatan UI', value: 'Interaktif' }
       ],
       highlights: [
-        'Jadwal real-time antar-halte dengan indikator kepadatan warna solid.',
-        'Pencarian ruang diskusi kosong berdasarkan kapasitas dan lantai gedung.',
-        'Struktur grid modular yang responsif di desktop maupun ponsel.'
+        'Laboratorium fenomena ekonomi interaktif yang membantu memahami konsep abstrak secara visual.',
+        'Alur eksplorasi materi yang ramah pelajar dengan hierarki bacaan yang bersih dan nyaman di mata.',
+        'Tata letak responsif yang mendukung eksplorasi belajar di layar desktop, tablet, maupun ponsel.'
       ],
       previewFront: {
-        badge: 'UI AKHIR 02',
-        headline: 'Shuttle & Ruang Belajar',
-        blocks: ['Jadwal Shuttle Kampus', 'Status Ruang Kosong']
+        badge: 'UI 02 · PENDIDIKAN',
+        headline: 'EkonLab Interaktif',
+        blocks: ['Laboratorium Ekonomi', 'Eksplorasi Fenomena']
       },
       previewAlt: {
-        badge: 'WIREFRAME 02',
-        headline: 'Arsitektur Informasi',
-        blocks: ['Rute Halte ↔ Interval', 'Filter Gedung & Kapasitas']
+        badge: 'PROPOSAL 02',
+        headline: 'Bidang Pendidikan',
+        blocks: ['Visualisasi Konsep', 'Pembelajaran Aktif']
       }
     }
   ],
@@ -123,27 +125,27 @@ export const DEFAULT_PORTFOLIO = {
       id: 'doc-01',
       index: 'PROPOSAL 01',
       pairedWebId: 'web-01',
-      title: 'Proposal 01: KopiLoka (Google Drive)',
-      docType: 'Proposal untuk UI 01',
-      updated: 'November 2026',
+      title: 'Proposal 01: Bidang Industri (Google Drive)',
+      docType: 'Proposal Industri · Google Drive',
+      updated: 'Desember 2026',
       pages: 'Proposal 01',
-      driveUrl: 'https://drive.google.com/drive/my-drive',
+      driveUrl: 'https://drive.google.com/file/d/1vaP4Jz2_jywIl48N0S7cV55BUpe3gZdw/view?usp=sharing',
       localFallbackUrl: './docs/proposal-01.html',
-      useCustomDriveUrl: false,
-      summary: 'Proposal perancangan UI Website 01 (KopiLoka).'
+      useCustomDriveUrl: true,
+      summary: 'Dokumen proposal perancangan UI/UX Bidang Industri (Platform Monitoring Wisata Kota Batu).'
     },
     {
       id: 'doc-02',
       index: 'PROPOSAL 02',
       pairedWebId: 'web-02',
-      title: 'Proposal 02: JalurKampus (Google Drive)',
-      docType: 'Proposal untuk UI 02',
-      updated: 'November 2026',
+      title: 'Proposal 02: Bidang Pendidikan (Google Drive)',
+      docType: 'Proposal Pendidikan · Google Drive',
+      updated: 'Desember 2026',
       pages: 'Proposal 02',
-      driveUrl: 'https://drive.google.com/drive/my-drive',
+      driveUrl: 'https://drive.google.com/file/d/1V8DX1El2_PI45ReZH9c_8RQWwTmNm0qI/view?usp=drive_link',
       localFallbackUrl: './docs/proposal-02.html',
-      useCustomDriveUrl: false,
-      summary: 'Proposal perancangan UI Website 02 (JalurKampus).'
+      useCustomDriveUrl: true,
+      summary: 'Dokumen proposal perancangan UI/UX Bidang Pendidikan (EkonLab: Laboratorium Fenomena Ekonomi).'
     }
   ],
   motionInventory: [
@@ -151,8 +153,8 @@ export const DEFAULT_PORTFOLIO = {
     { id: '#129', name: 'Text scramble', placement: 'Beranda Dekoder Judul' },
     { id: '#096', name: 'Floating animation', placement: 'Beranda Badge 2 UI · 2 Proposal · 4 Orang' },
     { id: '#094', name: 'Marquee', placement: 'Beranda Pita 3D Menembus Gate Kelompok 6' },
-    { id: '#155', name: 'Image swap on hover', placement: 'Karya Kartu Proyek (UI ↔ Wireframe)' },
-    { id: '#154', name: 'Spotlight hover', placement: 'Karya & Tim Kartu Interaktif' },
+    { id: '#155', name: 'Image swap on hover', placement: 'Karya Kartu Proyek (UI ↔ Proposal)' },
+    { id: '#154', name: 'Spotlight hover', placement: 'Karya, Detail & Tim Kartu Interaktif' },
     { id: '#092', name: 'Page transition', placement: 'Transisi Beranda / Karya / Tim / Detail' },
     { id: '#244', name: 'Multi-scroll (split scrolling)', placement: 'Tim Sticky Split-Scroll (Foto | Nama & NIM)' },
     { id: '#149', name: 'Hide-on-scroll header', placement: 'Navbar Utama Fixed' },
@@ -225,35 +227,19 @@ export function parseDriveUrl(rawUrl, fallbackLocalUrl = '') {
   return { embedUrl: trimmed, openUrl: trimmed, isGoogleDrive: /google\.com/.test(trimmed) };
 }
 
+/**
+ * Loads portfolio data. Website UI & Google Drive Proposal links are fixed to
+ * DEFAULT_PORTFOLIO; only team member overrides (name, nim, role, photoUrl)
+ * are persisted in localStorage.
+ */
 export function loadPortfolioData() {
   const data = structuredClone(DEFAULT_PORTFOLIO);
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw =
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem('kelompok6_uiux_portfolio_links_v3');
     if (!raw) return data;
     const saved = JSON.parse(raw);
-
-    if (Array.isArray(saved.websites)) {
-      data.websites.forEach((site, idx) => {
-        const override = saved.websites[idx];
-        if (override && typeof override.url === 'string' && override.url.trim()) {
-          site.url = override.url.trim();
-          site.displayUrl = site.url.replace(/^https?:\/\//, '').split('/')[0] || site.url;
-          site.isSampleLocal = site.url.startsWith('./projects/');
-          if (override.title?.trim()) site.title = override.title.trim();
-        }
-      });
-    }
-
-    if (Array.isArray(saved.documents)) {
-      data.documents.forEach((doc, idx) => {
-        const override = saved.documents[idx];
-        if (override && typeof override.driveUrl === 'string' && override.driveUrl.trim()) {
-          doc.driveUrl = override.driveUrl.trim();
-          doc.useCustomDriveUrl = true;
-          if (override.title?.trim()) doc.title = override.title.trim();
-        }
-      });
-    }
 
     if (Array.isArray(saved.members)) {
       data.members.forEach((m, idx) => {

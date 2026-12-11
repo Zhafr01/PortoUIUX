@@ -21,14 +21,17 @@ const LAYOUT_MODES = [
 function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
   const term = useTerminalRender({
     ready,
-    delay: 320 + idx * 260,
-    duration: 1120,
+    delay: 70 + idx * 65,
+    duration: 340,
   });
 
   return (
-    <div
+    <motion.div
       className={`website-card spotlight-card pair-card ${isSelected ? 'is-selected' : ''}`}
       style={{ '--card-accent': site.accent }}
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ type: 'spring', stiffness: 440, damping: 28 }}
       onClick={onSelect}
       role="button"
       tabIndex={0}
@@ -42,7 +45,7 @@ function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
       <div
         style={{
           opacity: term.isDone ? 1 : 0,
-          transition: 'opacity 0.24s ease',
+          transition: 'opacity 0.2s ease',
         }}
       >
         <div className="spotlight-lit" aria-hidden="true">
@@ -52,17 +55,18 @@ function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
         <div className="spotlight-content pair-card-inner">
           <div style={{ minWidth: 0 }}>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: site.accent, fontWeight: 700 }}>
+              {isSelected && <span className="pair-active-dot" style={{ backgroundColor: site.accent }} />}
               UI {site.index} + PROPOSAL {site.index} {isSelected ? '· AKTIF' : ''}
             </span>
-            <strong style={{ fontFamily: 'var(--font-display)', fontSize: 17, display: 'block', marginTop: 2 }}>
+            <strong style={{ fontFamily: 'var(--font-display)', fontSize: 17, display: 'block', marginTop: 2, color: 'var(--text-main)' }}>
               {site.title}
             </strong>
-            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
               {doc?.title}
             </span>
           </div>
 
-          {/* Compact #155 Swap Pill (UI Akhir ↔ Wireframe on hover) */}
+          {/* Compact #155 Swap Pill (UI Akhir ↔ Proposal on hover) */}
           <div className="pair-swap-box">
             <div className="swap-stage swap-stage-mini">
               <div className="swap-layer swap-layer-front" style={{ padding: '8px 10px' }}>
@@ -74,7 +78,7 @@ function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
                 </span>
               </div>
               <div className="swap-layer swap-layer-back" style={{ padding: '8px 10px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: '#2EDBA8', fontWeight: 700 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--acc-mint)', fontWeight: 700 }}>
                   {site.previewAlt.badge}
                 </span>
                 <span style={{ fontSize: 11, color: 'var(--text-main)', fontWeight: 600 }}>
@@ -97,24 +101,23 @@ function PairCardItem({ site, doc, idx, isSelected, onSelect, ready }) {
             phase={term.phase}
             pct={term.pct}
             accent={site.accent}
-            label={`pair-${site.index}::${site.id}`}
+            label={`pair-${site.index}::${site.domain?.toLowerCase() || site.id}`}
             logs={[
               `indexing ${site.title}...`,
-              `linking Proposal ${site.index} + #155 swap [OK]`
+              `linking Proposal ${site.index} [OK]`
             ]}
           />
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }
 
-// Page 2: Clean side-by-side comparison for 2 UI + 2 Proposals with per-element terminal renderers
+// Page 2: Clean side-by-side comparison for Industri & Pendidikan UI + Proposals
 export function WebsiteAndProposalSection({
   websites,
   documents,
   onOpenDetail,
-  onOpenConfig,
   onNavigate,
   ready = true
 }) {
@@ -144,16 +147,16 @@ export function WebsiteAndProposalSection({
 
   const webPanelTerm = useTerminalRender({
     ready,
-    delay: switchCount > 0 ? 0 : 820,
-    duration: switchCount > 0 ? 780 : 1420,
-    triggerKey: `${activeSite?.id}-${layoutMode}-${switchCount}`,
+    delay: switchCount > 0 ? 0 : 165,
+    duration: switchCount > 0 ? 220 : 420,
+    triggerKey: `${activeSite?.id}-${switchCount}`,
   });
 
   const docPanelTerm = useTerminalRender({
     ready,
-    delay: switchCount > 0 ? 180 : 1100,
-    duration: switchCount > 0 ? 820 : 1420,
-    triggerKey: `${activeDoc?.id}-${layoutMode}-${switchCount}`,
+    delay: switchCount > 0 ? 50 : 230,
+    duration: switchCount > 0 ? 240 : 450,
+    triggerKey: `${activeDoc?.id}-${switchCount}`,
   });
 
   function handleSelectPair(idx) {
@@ -185,20 +188,20 @@ export function WebsiteAndProposalSection({
   return (
     <section className="works-page">
       <div className="container container-wide">
-        {/* Top Header wrapped in compact Terminal Box */}
+        {/* Top Header wrapped in fast compact Terminal Box */}
         <TerminalRenderBox
           ready={ready}
-          delay={60}
-          duration={920}
+          delay={0}
+          duration={290}
           compact
-          accent="#2F6BEB"
+          accent="#6B94E8"
           label="works::toolbar"
-          logs={['mounting Split / Fokus Web / Fokus Proposal controls...']}
+          logs={['mounting Industri & Pendidikan workspace controls...']}
           style={{ marginBottom: 16 }}
         >
           <div className="works-top-header" style={{ marginBottom: 0 }}>
             <div>
-              <h1 className="section-title" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)' }}>
+              <h1 className="section-title" style={{ fontSize: 'clamp(22px, 2.5vw, 29px)' }}>
                 2 UI Website &amp; 2 Proposal
               </h1>
             </div>
@@ -217,7 +220,7 @@ export function WebsiteAndProposalSection({
                         <motion.span
                           layoutId="layoutModeBg"
                           className="tab-pill-bg"
-                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                         />
                       )}
                       <span className="tab-pill-label">{m.label}</span>
@@ -225,12 +228,15 @@ export function WebsiteAndProposalSection({
                   );
                 })}
               </div>
-              <button type="button" className="btn btn-outline btn-sm" onClick={onOpenConfig}>
-                Atur Link &amp; Tim
-              </button>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => onNavigate('team')}>
+              <motion.button
+                type="button"
+                className="btn btn-outline btn-sm"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => onNavigate('team')}
+              >
                 4 Orang Tim →
-              </button>
+              </motion.button>
             </div>
           </div>
         </TerminalRenderBox>
@@ -255,15 +261,19 @@ export function WebsiteAndProposalSection({
           ))}
         </div>
 
-        {/* Side-by-Side or Focused Full-Width Workspace with Terminal Renders */}
+        {/* Side-by-Side or Focused Full-Width Workspace */}
         <div className={`side-by-side-grid mode-${layoutMode}`}>
           {/* LEFT: UI WEBSITE PREVIEW */}
           {layoutMode !== 'doc' && (
-            <div className="side-panel-box">
+            <motion.div
+              layout
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="side-panel-box"
+            >
               <div
                 style={{
                   opacity: webPanelTerm.isDone ? 1 : 0,
-                  transition: 'opacity 0.24s ease',
+                  transition: 'opacity 0.2s ease',
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%',
@@ -272,31 +282,45 @@ export function WebsiteAndProposalSection({
                 <div className="preview-toolbar">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span className="panel-dot" style={{ backgroundColor: activeSite?.accent }} />
-                    <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-                      UI {activeSite?.index} · {viewport === 'desktop' ? (layoutMode === 'web' ? 'Desktop 1:1' : 'Desktop') : viewport === 'tablet' ? 'Tablet 768px' : 'Mobile 390px'}
+                    <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-main)' }}>
+                      UI {activeSite?.index} · {activeSite?.domain} ({viewport === 'desktop' ? (layoutMode === 'web' ? 'Desktop 1:1' : 'Desktop') : viewport === 'tablet' ? 'Tablet 768px' : 'Mobile 390px'})
                     </strong>
                   </div>
 
                   <div className="viewport-controls">
-                    {VIEWPORTS.map(({ id, label, Icon }) => (
-                      <button
-                        key={id}
-                        type="button"
-                        className={`vp-btn ${viewport === id ? 'is-active' : ''}`}
-                        onClick={() => setViewport(id)}
-                        title={label}
-                      >
-                        <Icon size={13} />
-                      </button>
-                    ))}
-                    <button
+                    {VIEWPORTS.map(({ id, label, Icon }) => {
+                      const active = viewport === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          className={`vp-btn ${active ? 'is-active' : ''}`}
+                          onClick={() => setViewport(id)}
+                          title={label}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="worksViewportBg"
+                              className="vp-btn-bg"
+                              transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                            />
+                          )}
+                          <span className="vp-btn-content">
+                            <Icon size={13} />
+                          </span>
+                        </button>
+                      );
+                    })}
+                    <motion.button
                       type="button"
                       className="vp-btn"
+                      whileTap={{ rotate: 180 }}
+                      transition={{ duration: 0.28 }}
                       onClick={() => setReloadNonce((n) => n + 1)}
                       title="Muat ulang preview"
                     >
                       <RefreshCw size={13} />
-                    </button>
+                    </motion.button>
                     <button type="button" className="vp-btn" onClick={() => setFullscreenWeb(true)}>
                       <Maximize2 size={12} /> Penuh
                     </button>
@@ -324,10 +348,10 @@ export function WebsiteAndProposalSection({
                     <motion.div
                       key={`${activeSite?.id}-${reloadNonce}-${layoutMode}`}
                       style={{ width: '100%' }}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.22 }}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
                     >
                       <ScaledPreviewFrame
                         src={activeSite?.url}
@@ -346,26 +370,30 @@ export function WebsiteAndProposalSection({
                     key={`web-curtain-${activeSite?.id}-${switchCount}`}
                     phase={webPanelTerm.phase}
                     pct={webPanelTerm.pct}
-                    accent={activeSite?.accent || '#FF5A2C'}
+                    accent={activeSite?.accent || '#E07A5F'}
                     label={`viewport::ui-${activeSite?.index}`}
                     logs={[
                       `booting ${activeSite?.displayUrl}...`,
                       `calibrating ${viewport} scaled container`,
-                      'rendering interactive preview [OK]'
+                      'rendering live preview [OK]'
                     ]}
                   />
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           )}
 
           {/* RIGHT: PROPOSAL GOOGLE DRIVE VIEWER */}
           {layoutMode !== 'web' && (
-            <div className="side-panel-box">
+            <motion.div
+              layout
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="side-panel-box"
+            >
               <div
                 style={{
                   opacity: docPanelTerm.isDone ? 1 : 0,
-                  transition: 'opacity 0.24s ease',
+                  transition: 'opacity 0.2s ease',
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%',
@@ -373,16 +401,13 @@ export function WebsiteAndProposalSection({
               >
                 <div className="preview-toolbar">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span className="panel-dot" style={{ backgroundColor: '#FFC83D' }} />
-                    <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-                      {activeDoc?.index} · {resolvedDrive.isGoogleDrive ? 'Google Drive' : 'Contoh Lokal'}
+                    <span className="panel-dot" style={{ backgroundColor: 'var(--acc-amber)' }} />
+                    <strong style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-main)' }}>
+                      {activeDoc?.index} · Google Drive
                     </strong>
                   </div>
 
                   <div className="viewport-controls">
-                    <button type="button" className="vp-btn" onClick={onOpenConfig}>
-                      Link Drive
-                    </button>
                     <button type="button" className="vp-btn" onClick={() => setFullscreenDoc(true)}>
                       <Maximize2 size={12} /> Penuh
                     </button>
@@ -402,10 +427,10 @@ export function WebsiteAndProposalSection({
                     <motion.div
                       key={resolvedDrive.embedUrl}
                       className="iframe-frame-wrap"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.22 }}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
                     >
                       <iframe
                         title={`Viewer ${activeDoc?.title}`}
@@ -425,17 +450,17 @@ export function WebsiteAndProposalSection({
                     key={`doc-curtain-${activeDoc?.id}-${switchCount}`}
                     phase={docPanelTerm.phase}
                     pct={docPanelTerm.pct}
-                    accent="#FFC83D"
+                    accent="#E5B95C"
                     label={`viewer::${activeDoc?.id}`}
                     logs={[
                       `connecting ${activeDoc?.index}...`,
-                      resolvedDrive.isGoogleDrive ? 'mounting Google Drive preview' : 'loading local fallback doc',
+                      'mounting Google Drive preview',
                       'document stream ready [OK]'
                     ]}
                   />
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           )}
         </div>
       </div>
@@ -448,6 +473,7 @@ export function WebsiteAndProposalSection({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setFullscreenWeb(false)}
           >
             <motion.div
@@ -455,7 +481,7 @@ export function WebsiteAndProposalSection({
               initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{ duration: 0.25 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
@@ -481,7 +507,7 @@ export function WebsiteAndProposalSection({
               <iframe
                 title={`Fullscreen Website ${activeSite?.title}`}
                 src={activeSite?.url}
-                style={{ width: '100%', flex: 1, minHeight: 0, border: '1px solid var(--border)', borderRadius: 10 }}
+                style={{ width: '100%', flex: 1, minHeight: 0, border: '1px solid var(--border)', borderRadius: 10, backgroundColor: '#121418' }}
               />
             </motion.div>
           </motion.div>
@@ -496,6 +522,7 @@ export function WebsiteAndProposalSection({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setFullscreenDoc(false)}
           >
             <motion.div
@@ -503,12 +530,12 @@ export function WebsiteAndProposalSection({
               initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{ duration: 0.25 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <FileText size={18} color="#FFC83D" />
+                  <FileText size={18} color="var(--acc-amber)" />
                   <strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>{activeDoc?.title}</strong>
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>
@@ -528,7 +555,7 @@ export function WebsiteAndProposalSection({
               <iframe
                 title={`Fullscreen Viewer ${activeDoc?.title}`}
                 src={resolvedDrive.embedUrl}
-                style={{ width: '100%', flex: 1, minHeight: 0, border: '1px solid var(--border)', borderRadius: 10 }}
+                style={{ width: '100%', flex: 1, minHeight: 0, border: '1px solid var(--border)', borderRadius: 10, backgroundColor: '#121418' }}
               />
             </motion.div>
           </motion.div>

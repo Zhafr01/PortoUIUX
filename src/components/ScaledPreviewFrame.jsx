@@ -15,7 +15,7 @@ export function ScaledPreviewFrame({
   title,
   viewport = 'desktop',
   height = 580,
-  loading = 'lazy'
+  loading = 'eager'
 }) {
   const stageRef = useRef(null);
   const [availWidth, setAvailWidth] = useState(740);
@@ -70,7 +70,7 @@ export function ScaledPreviewFrame({
             transformOrigin: 'top left',
             border: 0,
             display: 'block',
-            backgroundColor: '#070709'
+            backgroundColor: '#121418'
           }}
         />
       </div>

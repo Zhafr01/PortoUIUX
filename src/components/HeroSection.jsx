@@ -7,14 +7,14 @@ import { MarqueeBand } from './MarqueeBand';
 import { TerminalRenderBox } from './TerminalRenderBox';
 
 const HERO_WORDS = [
-  { text: 'Ruang', accent: false, hoverColor: '#FF5A2C', shadow: '#2F6BEB' },
-  { text: 'Karya', accent: true, hoverColor: '#FFC83D', shadow: '#FF5A2C' },
-  { text: '&', accent: false, hoverColor: '#2EDBA8', shadow: '#2F6BEB' },
-  { text: 'Riset', accent: false, hoverColor: '#2F6BEB', shadow: '#FF5A2C' },
-  { text: 'Antarmuka.', accent: false, hoverColor: '#FF5A2C', shadow: '#FFC83D' }
+  { text: 'Ruang', accent: false, hoverColor: '#E07A5F', shadow: '#2A3347' },
+  { text: 'Karya', accent: true, hoverColor: '#E5B95C', shadow: '#2A3347' },
+  { text: '&', accent: false, hoverColor: '#52C4A0', shadow: '#2A3347' },
+  { text: 'Riset', accent: false, hoverColor: '#6B94E8', shadow: '#2A3347' },
+  { text: 'Antarmuka.', accent: false, hoverColor: '#E07A5F', shadow: '#2A3347' }
 ];
 
-// Page 1 (Beranda): Every UI element enters as a solid compiling Terminal Box before revealing itself
+// Page 1 (Beranda): Snappy parallel Terminal Boxes + abundant interactive & ambient motion
 export function HeroSection({ portfolio, onNavigate, ready = true }) {
   const canvasRef = useRef(null);
 
@@ -32,12 +32,12 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 1: Metadata Badges */}
           <TerminalRenderBox
             ready={ready}
-            delay={80}
-            duration={920}
+            delay={0}
+            duration={300}
             compact
-            accent="#2EDBA8"
+            accent="#52C4A0"
             label="sys::metadata"
-            logs={[`loading ${portfolio.course} + 2 UI · 2 Proposal...`]}
+            logs={[`loading ${portfolio.course} · Industri & Pendidikan...`]}
           >
             <div className="hero-badge-cluster">
               <div className="hero-eyebrow">
@@ -47,7 +47,7 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
 
               {/* #096 Floating animation chip */}
               <div className="hero-float-chip" aria-hidden="true">
-                <span className="ornament-dot" style={{ backgroundColor: '#FF5A2C' }} />
+                <span className="ornament-dot" style={{ backgroundColor: '#E07A5F' }} />
                 <span>2 UI · 2 PROPOSAL · 4 ORANG</span>
               </div>
             </div>
@@ -56,10 +56,10 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 2: TextScramble Module */}
           <TerminalRenderBox
             ready={ready}
-            delay={340}
-            duration={1050}
+            delay={70}
+            duration={340}
             compact
-            accent="#2F6BEB"
+            accent="#6B94E8"
             label="ui::scramble"
             logs={['decoding KELOMPOK 06 / SIXTH SENSES...']}
           >
@@ -69,14 +69,14 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 3: Main Editorial Headline */}
           <TerminalRenderBox
             ready={ready}
-            delay={620}
-            duration={1350}
-            accent="#FF5A2C"
+            delay={140}
+            duration={420}
+            accent="#E07A5F"
             label="hero::display-title"
             logs={[
               'compiling Space Grotesk display...',
               'binding per-letter hover spring [5 words]',
-              'layout metrics verified [OK]'
+              'layout verified [OK]'
             ]}
           >
             <h1 className="hero-title hero-title-display" aria-label="Ruang Karya & Riset Antarmuka.">
@@ -87,13 +87,13 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
                       key={`${wIdx}-${cIdx}`}
                       className={`hero-char ${wordObj.accent ? 'accent-word' : ''}`}
                       whileHover={{
-                        y: -10,
-                        scale: 1.12,
-                        rotate: cIdx % 2 === 0 ? -4 : 4,
+                        y: -8,
+                        scale: 1.09,
+                        rotate: cIdx % 2 === 0 ? -3 : 3,
                         color: wordObj.hoverColor,
-                        textShadow: `4px 4px 0 ${wordObj.shadow}`
+                        textShadow: `3px 3px 0 ${wordObj.shadow}`
                       }}
-                      transition={{ type: 'spring', stiffness: 520, damping: 18 }}
+                      transition={{ type: 'spring', stiffness: 460, damping: 20 }}
                     >
                       {ch}
                     </motion.span>
@@ -107,12 +107,12 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
           {/* Terminal Box 4: Tagline & CTAs */}
           <TerminalRenderBox
             ready={ready}
-            delay={960}
-            duration={1180}
-            accent="#FFC83D"
+            delay={210}
+            duration={380}
+            accent="#E5B95C"
             label="hero::summary+actions"
             logs={[
-              'hydrating portfolio summary...',
+              'hydrating Industri & Pendidikan showcase...',
               'binding routes -> [Karya, Anggota Tim]'
             ]}
           >
@@ -123,8 +123,9 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
                 <motion.button
                   type="button"
                   className="btn btn-primary"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.96 }}
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 24 }}
                   onClick={() => onNavigate('works')}
                 >
                   Lihat 2 UI &amp; 2 Proposal <ArrowRight size={15} />
@@ -133,8 +134,9 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
                 <motion.button
                   type="button"
                   className="btn btn-outline"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.96 }}
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 24 }}
                   onClick={() => onNavigate('team')}
                 >
                   <Users size={15} /> Anggota Tim (4 Orang)
@@ -148,12 +150,12 @@ export function HeroSection({ portfolio, onNavigate, ready = true }) {
       {/* Terminal Box 5: #094 3D Marquee Gate */}
       <TerminalRenderBox
         ready={ready}
-        delay={1280}
-        duration={1220}
+        delay={260}
+        duration={380}
         compact
-        accent="#FF5A2C"
+        accent="#E07A5F"
         label="stage::marquee-3d"
-        logs={['mounting 3D kinetic ribbon [KELOMPOK 6 / SIXTH SENSES]...']}
+        logs={['mounting 3D kinetic ribbon [INDUSTRI · PENDIDIKAN]...']}
         className="hero-marquee-wrap"
       >
         <MarqueeBand />

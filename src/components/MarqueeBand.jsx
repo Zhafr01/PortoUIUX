@@ -4,11 +4,11 @@ import React from 'react';
 // 3D tilted kinetic ribbon passing cleanly through a centered solid "KELOMPOK 6" 3D gate.
 const WORDS = [
   'KELOMPOK 06',
-  'UI/UX DESIGN',
+  'INDUSTRI · WISATA BATU',
+  'PENDIDIKAN · EKONLAB',
   '2 UI WEBSITES',
   '2 PROPOSALS',
-  'WIREFRAMING',
-  'PROTOTYPING'
+  'SIXTH SENSES'
 ];
 
 export function MarqueeBand() {

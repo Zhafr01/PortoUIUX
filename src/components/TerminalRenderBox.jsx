@@ -1,15 +1,14 @@
 /**
- * TERMINAL RENDER BOX - Element-Level Render Placeholders
+ * TERMINAL RENDER BOX - Fast, Eye-Friendly Element-Level Render Placeholders
  *
- * Replaces traditional blur/skeleton loaders with crisp, solid, opaque
- * terminal boxes compiling each UI element sequentially before snapping
- * clean into the live component. Matches the LoadingScreen aesthetic
- * with zero CSS blur and zero gradients.
+ * Crisp solid dark-slate terminal boxes compiling each UI element quickly
+ * in parallel waves before wiping clean into the live interactive element.
+ * Strictly zero CSS blur and zero gradients.
  */
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export function useTerminalRender({ ready = true, delay = 0, duration = 680, triggerKey = 0 }) {
+export function useTerminalRender({ ready = true, delay = 0, duration = 360, triggerKey = 0 }) {
   const [phase, setPhase] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return 'done';
@@ -31,6 +30,12 @@ export function useTerminalRender({ ready = true, delay = 0, duration = 680, tri
       return undefined;
     }
 
+    if (duration <= 0) {
+      setPhase('done');
+      setPct(100);
+      return undefined;
+    }
+
     setPhase('queued');
     setPct(0);
 
@@ -43,7 +48,7 @@ export function useTerminalRender({ ready = true, delay = 0, duration = 680, tri
       const start = performance.now();
 
       const step = (now) => {
-        const p = Math.min(1, (now - start) / Math.max(120, duration));
+        const p = Math.min(1, (now - start) / Math.max(90, duration));
         setPct(Math.round(p * 100));
         if (p < 1) {
           rafId = window.requestAnimationFrame(step);
@@ -58,7 +63,7 @@ export function useTerminalRender({ ready = true, delay = 0, duration = 680, tri
 
       tDone = window.setTimeout(() => {
         setPhase('done');
-      }, duration + 250);
+      }, duration + 85);
     }, Math.max(0, delay));
 
     return () => {
@@ -77,7 +82,7 @@ export function TerminalCurtain({
   pct,
   label = 'ui::node',
   logs = ['compiling element...', 'layout ready'],
-  accent = '#FF5A2C',
+  accent = '#E07A5F',
   compact = false,
 }) {
   if (phase === 'done') return null;
@@ -99,28 +104,28 @@ export function TerminalCurtain({
       exit={{
         clipPath: 'inset(0 0 100% 0)',
         opacity: 0,
-        transition: { duration: 0.38, ease: [0.76, 0, 0.24, 1] },
+        transition: { duration: 0.22, ease: [0.76, 0, 0.24, 1] },
       }}
     >
       {compact ? (
         <div className="term-compact-inner">
           <span className="term-dots">
-            <i style={{ backgroundColor: '#FF5A2C' }} />
-            <i style={{ backgroundColor: '#FFC83D' }} />
-            <i style={{ backgroundColor: '#2EDBA8' }} />
+            <i style={{ backgroundColor: '#E07A5F' }} />
+            <i style={{ backgroundColor: '#E5B95C' }} />
+            <i style={{ backgroundColor: '#52C4A0' }} />
           </span>
           <span className="term-label">{label}</span>
           <span className="term-compact-log">
             › {isReady ? 'ok' : isCompiling ? (logs[activeCount - 1] || 'rendering...') : 'queued'}
           </span>
           <span className="term-cursor" />
-          <span className="term-pct" style={{ color: accent }}>
+          <span className="term-pct" style={{ color: isReady ? '#52C4A0' : accent }}>
             {isReady ? '100%' : `${String(pct).padStart(2, '0')}%`}
           </span>
           <div className="term-bar-track">
             <div
               className="term-bar-fill"
-              style={{ width: `${pct}%`, backgroundColor: accent }}
+              style={{ width: `${pct}%`, backgroundColor: isReady ? '#52C4A0' : accent }}
             />
           </div>
         </div>
@@ -128,12 +133,12 @@ export function TerminalCurtain({
         <div className="term-block-inner">
           <div className="term-chrome">
             <span className="term-dots">
-              <i style={{ backgroundColor: '#FF5A2C' }} />
-              <i style={{ backgroundColor: '#FFC83D' }} />
-              <i style={{ backgroundColor: '#2EDBA8' }} />
+              <i style={{ backgroundColor: '#E07A5F' }} />
+              <i style={{ backgroundColor: '#E5B95C' }} />
+              <i style={{ backgroundColor: '#52C4A0' }} />
             </span>
             <span className="term-label">{label}</span>
-            <span className="term-pct" style={{ color: isReady ? '#2EDBA8' : accent }}>
+            <span className="term-pct" style={{ color: isReady ? '#52C4A0' : accent }}>
               {isReady ? 'OK' : isCompiling ? `${String(pct).padStart(2, '0')}%` : 'WAIT'}
             </span>
           </div>
@@ -159,7 +164,7 @@ export function TerminalCurtain({
               })
             )}
             {isReady && (
-              <div className="term-log-line" style={{ color: '#2EDBA8' }}>
+              <div className="term-log-line" style={{ color: '#52C4A0' }}>
                 <span>✓</span> mounted
               </div>
             )}
@@ -168,7 +173,7 @@ export function TerminalCurtain({
           <div className="term-bar-track">
             <div
               className="term-bar-fill"
-              style={{ width: `${pct}%`, backgroundColor: isReady ? '#2EDBA8' : accent }}
+              style={{ width: `${pct}%`, backgroundColor: isReady ? '#52C4A0' : accent }}
             />
           </div>
         </div>
@@ -181,11 +186,11 @@ export function TerminalRenderBox({
   children,
   ready = true,
   delay = 0,
-  duration = 680,
+  duration = 360,
   triggerKey = 0,
   label = 'ui::component',
   logs = ['parsing layout...', 'rendering view'],
-  accent = '#FF5A2C',
+  accent = '#E07A5F',
   compact = false,
   className = '',
   style = {},
@@ -201,8 +206,9 @@ export function TerminalRenderBox({
         className="term-real-slot"
         style={{
           opacity: isDone ? 1 : 0,
+          transform: isDone ? 'translateY(0px)' : 'translateY(4px)',
           pointerEvents: isDone ? 'auto' : 'none',
-          transition: 'opacity 0.24s ease-out',
+          transition: 'opacity 0.22s ease-out, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)',
           width: '100%',
           height: '100%',
         }}

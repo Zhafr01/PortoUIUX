@@ -41,7 +41,7 @@ export default function App() {
     wipeLockRef.current = true;
     setWipePhase('covering');
 
-    // #092: Enter over 0.48s -> brief cover beat -> uncover over 0.62s while terminal blocks render visibly
+    // #092: Snappy 0.26s cover -> swap immediately -> 0.34s uncover while terminal blocks quickly compile
     window.setTimeout(() => {
       setPageReady(false);
       setView(targetView);
@@ -51,13 +51,13 @@ export default function App() {
 
       window.setTimeout(() => {
         setPageReady(true);
-      }, 360);
+      }, 95);
 
       window.setTimeout(() => {
         setWipePhase('idle');
         wipeLockRef.current = false;
-      }, 640);
-    }, 500);
+      }, 360);
+    }, 270);
   }
 
   const activeDetailSite = portfolio.websites.find((w) => w.id === view);
@@ -102,7 +102,6 @@ export default function App() {
             documents={portfolio.documents}
             ready={pageReady}
             onOpenDetail={(webId) => runPageTransition(webId)}
-            onOpenConfig={() => setConfigOpen(true)}
             onNavigate={(nextView) => runPageTransition(nextView)}
           />
         </main>
